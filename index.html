@@ -944,28 +944,60 @@ body.map-on .bnav{z-index:70}
 #kmap-filstrip .kmap-fchip[data-fk="clear"]{border-color:#F79731;color:#C45A00}
 #kmap-filstrip .kmap-fchip[data-fk="close"]{background:#F79731;color:#2D2260;border-color:#F79731}
 
-/* C-273 ficha (4-dic): orden fusionado; nombre -1pt; direccion arriba; estado compacto; Como llegar rectangular sin borde azul; franja rectangular sin fondo blanco con leyenda */
+/* C-273 ficha (4-dic) segun diseno E2 (layout B): franja pequena con etiqueta bajo cada tramo, boton Como llegar blanco con sombra, riel de 4 botones redondos, deslizador con titulo, carrusel de tarjetas */
 .fc.pop.swap .fn{font-size:21px}
 .fc.pop .fadr{margin:2px 0 0;font:600 13px Nunito,system-ui;color:#3B4052;line-height:1.3}
 .fc.pop .fb .ab{display:none}
 .fc.pop .fb .st.top{padding:6px 10px;margin-top:8px;min-height:0}
 .fc.pop .fb .st.top .sti{width:20px;height:20px}
 .fc.pop .fb .st.top b{font-size:14px}
-.fc.pop .fb .walkrow{margin:6px 0 0}
-.fc.pop .fb .walkmin{font:700 13px Nunito,system-ui;color:#3B4052}
-.fc.pop .llegar-btn{border:0;border-radius:8px;background:#E7E9F2;color:#2D2260;min-height:40px;padding:0 14px}
-.fc.pop .oc{border-top:0;background:transparent;padding-top:4px;margin-top:14px}
-.fc.pop .oc h4{font:800 16px Nunito,system-ui;color:#2D2260;margin:0 0 8px}
-.fc.pop .gbar.two{height:40px;border-radius:4px;background:transparent;gap:2px;overflow:visible}
-.fc.pop .gbar.two .gseg{border-radius:3px;min-height:40px}
-.fc.pop .gbar.two .gseg:not(.ok):not(.bad){background:#D8DBE3}
-.fc.pop .gbar.two .gseg.ok{background:#157A3C}
-.fc.pop .gbar.two .gseg.bad{background:#C62828}
-.fc.pop .oleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font:700 12px Nunito,system-ui;color:#3B4052}
+.fc.pop .fb .walkrow{margin:8px 0 0;gap:8px}
+.fc.pop .fb .walkmin{display:flex;align-items:center;gap:8px;font:700 13px Nunito,system-ui;color:#1B1B2B}
+.fc.pop .fb .walkmin svg{width:20px;height:20px;stroke:#2D2260;flex:none}
+.fc.pop .llegar-btn{gap:7px;border:0;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(45,34,96,.14);color:#2D2260;min-height:44px;padding:0 14px;font:800 14.5px Nunito,system-ui}
+.fc.pop .llegar-btn svg{width:19px;height:19px}
+.fc.pop .oc.fr{margin-top:12px;padding-top:10px;border-top:1px solid rgba(45,34,96,.18)}
+.fc.pop .oc.fr h4{margin:0;font:800 13px Nunito,system-ui;color:#1B1B2B}
+.fc.pop .oc .hint{font:600 12px Nunito,system-ui;color:#3B4052;margin:1px 0 6px}
+.fc.pop .gbar.two{display:flex;gap:4px;height:auto;border-radius:0;background:transparent;overflow:visible}
+.fc.pop .gbar.two .gseg{flex:1;min-height:48px;display:flex;flex-direction:column;gap:4px;padding:4px 0 0;border-radius:10px;background:transparent;font:800 11.5px Nunito,system-ui;color:#3B4052;outline:0}
+.fc.pop .gbar.two .gseg i{display:block;height:20px;border-radius:6px;background:#D5D8DF}
+.fc.pop .gbar.two .gseg span{text-align:center;line-height:1.15}
+.fc.pop .gbar.two .gseg.ok i{background:#157A3C}
+.fc.pop .gbar.two .gseg.bad i{background:repeating-linear-gradient(135deg,#C62828 0 5px,#E57373 5px 8px)}
+.fc.pop .gbar.two .gseg.ok,.fc.pop .gbar.two .gseg.bad{background:transparent}
+.fc.pop .gbar.two .gseg.on{background:rgba(45,34,96,.12);color:#2D2260;outline:0}
+.fc.pop .gbar.two .gseg.on i{box-shadow:0 0 0 2.5px #2D2260}
+.fc.pop .gbar.two .gseg.on span{text-decoration:underline;text-underline-offset:2px}
+.fc.pop .oleg{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font:700 12px Nunito,system-ui;color:#3B4052}
 .fc.pop .oleg span{display:inline-flex;align-items:center;gap:6px}
 .fc.pop .oleg .lg{display:inline-block;width:12px;height:12px}
 .fc.pop .oleg .lg.ok{background:#157A3C;border-radius:50%}
 .fc.pop .oleg .lg.bad{background:#C62828;border-radius:3px}
+.fc.pop .dr2{display:flex;gap:12px;margin-top:14px;align-items:flex-start}
+.fc.pop .dr2 .l{flex:1;min-width:0}
+.fc.pop .dr2 .fdesc{margin:0;font:600 14px/1.45 Nunito,system-ui;color:#1B1B2B}
+.fc.pop .dr2 .rl{display:flex;flex-direction:column;gap:8px;flex:none;margin:0}
+.fc.pop .dr2.nodesc{justify-content:space-evenly}.fc.pop .dr2.nodesc .l{display:none}.fc.pop .dr2.nodesc .rl{flex-direction:row;gap:14px}
+.fc.pop .rl a,.fc.pop .rl button{width:44px;height:44px;min-width:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(45,34,96,.14);color:#2D2260;display:grid;place-items:center;padding:0}
+.fc.pop .rl svg{width:22px;height:22px}
+.fc.pop .rp2{margin-top:14px}.fc.pop .rp2>span{display:block;font:800 13px Nunito,system-ui;color:#2D2260;margin-bottom:6px}
+.fc.pop .rp2 .corrige{margin:0}
+.fc.pop .sim{margin-top:16px}
+.fc.pop .sph{font:800 15px Nunito,system-ui;color:#2D2260;margin:0 0 8px}
+.fc.pop .simrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
+.fc.pop .simrow::-webkit-scrollbar{display:none}
+.fc.pop .simrow .fc{flex:0 0 232px;scroll-snap-align:start;min-width:0}
+/* tarjetas del carrusel dentro de la ficha: tamano de la tarjeta de la home */
+.fc.pop.swap .simrow .fc .fn{font-size:14px;line-height:1.25;padding-right:0;white-space:nowrap}
+.fc.pop.swap .simrow .fc .fb{padding:9px 12px 11px;background:#fff}
+.fc.pop.swap .simrow .fc .ph,.fc.pop.open.swap .simrow .fc .ph{height:92px;margin:0;border-radius:0}
+.fc.pop .simrow .fc .fm{color:#5F6477;font-size:12px}
+.fc.pop .simrow .fc{background:#fff}
+.fc.pop .simrow .fc .fs{margin-top:4px}
+.fc.pop .simrow .fc .fs{position:static!important;top:auto;right:auto;margin:4px 0 0;justify-content:flex-start;gap:8px}
+.fc.pop .simrow .fc .fs .chip{display:inline-flex}
+.fc.pop .simrow .fc .fs .dist{display:inline!important}
 </style>
 
 <script id="c252-icons">
@@ -1326,10 +1358,10 @@ const GLOBE=S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8
 const SHARE=S('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/>');
 const stHTML=d=>{const st=d[6]==="closed"?["cl","Cerrado ahora"]:d[6]==="bad"?["no","No suele haber sitio"]:["ok","Suele haber sitio"];const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(d[6]==="ok"||d[6]==="bad"||d[6]==="closed"?d[6]:"closed",26):PIN;return `<div class="st top ${st[0]}"><span class="sti" aria-hidden="true">${ico}</span><div><b>${st[1]}</b></div></div>`;};
 const simil=d=>{const L=D.map((x,i)=>[x,i]).filter(([x])=>x[0]!==d[0]&&x[6]!=="closed");L.sort((p,q)=>(q[0][1]===d[1])-(p[0][1]===d[1])||p[1]-q[1]);
-  return `<div class="sim"><h4>Sitios parecidos cerca</h4><div class="simrow">${L.slice(0,5).map(([x,i])=>`<div class="sc"><div class="sp i${PH(x[1],i)}"${x.fotos&&x.fotos[0]?` style="background-image:url('${x.fotos[0]}')"`:""}></div><b>${x[0]}</b><em><i class="stx">★</i> ${fnum(x[3])} · ${x[1]}</em><span>${(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(x[6]==="ok"||x[6]==="bad"||x[6]==="closed"?x[6]:"closed",14):""}${x[6]==="bad"?"No suele haber sitio":x[6]==="closed"?"Cerrado":"Suele haber sitio"}</span></div>`).join("")}</div></div>`;};
+  return `<div class="sim"><h3 class="sph">Sitios parecidos cerca</h3><div class="simrow" role="list">${L.slice(0,5).map(([x,i])=>window.fcard(x,i,true)).join("")}</div></div>`;};
 const walkH=d=>{
   const m=d.m,mins=(typeof m==="number"&&m<99999)?(m<3000?(Math.round(m/80)<=1?"A 1 min andando":("A unos "+Math.round(m/80)+" min andando")):("A "+(d[5]||"")+" de ti")):(d[5]?("A "+d[5]):"");
-  return `<div class="walkrow"><span class="walkmin">${mins||"Cerca de ti"}</span>${(d.lat!=null&&d.lng!=null)?`<a class="llegar-btn" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}&travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a>`:""}</div>`;
+  return `<div class="walkrow"><span class="walkmin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.2-6.5-2.7-2.2 1-4.3 3.2 1.5 2.5 2.3M9.5 8.5L7 11.5M12.2 14.5L15 21"/></svg>${mins||"Cerca de ti"}</span>${(d.lat!=null&&d.lng!=null)?`<a class="llegar-btn" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}&travelmode=walking" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5l16-7.5-7.5 16-2-6.5z"/></svg>Cómo llegar</a>`:""}</div>`;
 };
 const body=d=>{
   const DAY=["sun","mon","tue","wed","thu","fri","sat"];
@@ -1341,18 +1373,20 @@ const body=d=>{
     let ch="";
     if(d.pt&&d.pt[dia]&&h>=6){ch=d.pt[dia].charAt(h-6)||""}
     const st=ch==="V"?"ok":(ch==="R"||ch==="A")?"bad":"";
-    const lab=h===0?"0h":h+"h";
+    const lab=h===0?"0h":h+"h";const lb=h===h0?"Ahora":lab;
     const al=st==="ok"?("A las "+lab+" suele haber sitio"):st==="bad"?("A las "+lab+" no suele haber sitio"):("A las "+lab+" sin dato");
-    return `<button type="button" class="gseg ${st}${h===h0?" on":""}" data-h="${h}" aria-label="${al}"></button>`;
+    return `<button type="button" class="gseg ${st}${h===h0?" on":""}" data-h="${h}" aria-label="${al}"><i></i><span>${lb}</span></button>`;
   }).join("");
   const hrs=hours.map(h=>`<span>${h===0?"0h":h+"h"}</span>`).join("");
-  const oc=`<div class="oc"><h4>Cómo suele estar hoy</h4><div class="gbar two" role="group">${segs}</div><div class="hrs">${hrs}</div><div class="oleg"><span><i class="lg ok"></i>Suele haber sitio</span><span><i class="lg bad"></i>No suele haber sitio</span></div></div>`;
+  const oc=`<div class="oc fr"><h4>Cómo suele estar hoy</h4><div class="hint">Toca una hora para ver cómo suele estar</div><div class="gbar two" role="group">${segs}</div><div class="oleg"><span><i class="lg ok"></i>Suele haber sitio</span><span><i class="lg bad"></i>No suele haber sitio</span></div></div>`;
   const acts=`<div class="actrow">${d.reserva?`<a href="${d.reserva}" target="_blank" rel="noopener" aria-label="Reservar">${cal}</a>`:""}${d.tel?`<a href="tel:${d.tel}" aria-label="Llamar"><i>${I.tel}</i></a>`:""}${d.web?`<a href="${d.web}" target="_blank" rel="noopener" aria-label="Web"><i>${GLOBE}</i></a>`:""}<button type="button" class="share" aria-label="Compartir"><i>${SHARE}</i></button></div>`;
   const ocList=(d.ocasiones||[]).slice(0,4);
   const ocPlan=ocList.length?`<div class="ocplan"><span class="ocplan-l">Buen plan para:</span> ${ocList.map(o=>`<button type="button" class="ocpill" data-oc="${o.c||o.n}">${String(o.n||"").toLowerCase()}</button>`).join(" · ")}</div>`:"";
   const desc=(d.prensa||"").trim()?`<p class="fdesc">${String(d.prensa).replace(/</g,"&lt;")}</p>`:"";
   const corr=`<div class="corrige sw" data-txt="¿Nos equivocamos? Corrígenos"><div class="sw-fill"></div><button type="button" class="sw-k" aria-label="Desliza para corregir">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</button><div class="sw-t"><b>¿Nos equivocamos? Corrígenos</b></div></div>`;
-  return `<div class="mo">${oc}${acts}${desc}${corr}${ocPlan}<p class="note">Es estimada, eh. Muchas veces acertamos y otras la liamos.</p>${simil(d)}</div>`;
+  const RAIL=acts.replace('class="actrow"','class="rl"');
+  const corr2=`<div class="rp2"><span>¿Nos equivocamos? Corrígenos</span>${corr.replace('<b>¿Nos equivocamos? Corrígenos</b>','<b>'+(d[6]==="ok"?"Desliza si no hay sitio":d[6]==="bad"?"Desliza si sí hay sitio":"Desliza para corregir")+'</b>')}</div>`;
+  return `<div class="mo">${oc}<div class="dr2${desc?"":" nodesc"}"><div class="l">${desc}</div>${RAIL}</div>${corr2}${ocPlan}<p class="note">Es estimada, eh. Muchas veces acertamos y otras la liamos.</p>${simil(d)}</div>`;
 };
 let pop=null,scrim=null,src=null,busy=false;
 const rows=[document.getElementById("scroller"),document.getElementById("tscroll"),document.getElementById("pscroll")];
