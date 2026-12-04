@@ -1829,33 +1829,119 @@ document.addEventListener("kym-data",paintLists);
 })();
 </script>
 <style id="iacss">
-#iap{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:center;pointer-events:none;visibility:hidden;transition:visibility 0s .4s}
+/* C-268: panel Ale = diseño prototipo (verde #178040 / rojo #C73535; táctiles ≥44px) */
+#iap{--ale-gr:#178040;--ale-rd:#C73535;--ale-or:#F39A2B;--ale-mut:#6B6784;--ale-txt:#5F6477;position:fixed;left:0;right:0;bottom:0;z-index:2200;display:flex;justify-content:center;pointer-events:none;visibility:hidden;transition:visibility 0s .4s}
 #iap.on{visibility:visible;pointer-events:auto;transition:none}
-#iabk{position:fixed;inset:0;z-index:69;background:rgba(20,14,50,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+#iabk{position:fixed;inset:0;z-index:2190;background:rgba(20,14,50,.35);opacity:0;pointer-events:none;transition:opacity .25s}
 #iabk.on{opacity:1;pointer-events:auto}
-#iap .sh{width:100%;max-width:430px;height:68vh;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(20,14,50,.3);transform:translateY(105%);transition:transform .38s cubic-bezier(.3,.8,.25,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0)}
+#iap .sh{position:relative;width:100%;max-width:430px;height:min(92dvh,820px);background:#EEF0F3;border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(20,14,50,.3);transform:translateY(105%);transition:transform .38s cubic-bezier(.3,.8,.25,1);display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0);color:var(--brand)}
 #iap.on .sh{transform:none}
-#iap .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-weight:800;color:var(--brand);font-size:16px}
-#iap .hd button{border:0;background:#F1EFF8;color:var(--brand);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
-#iap .ch{flex:1;overflow-y:auto;padding:4px 16px 10px;display:flex;flex-direction:column;gap:10px}
-#iap .m{max-width:84%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.35}
-#iap .m.g{background:#F1EFF8;color:var(--ink);border-bottom-left-radius:4px}
-#iap .m.u{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-#iap .rc{border:1px solid #DDE0E8;border-radius:14px;padding:10px 12px;background:#fff;font-size:14px}
-#iap .rc b{display:block;color:var(--brand);font-size:15px}#iap .rc span{color:var(--muted);font-size:12.5px}
-#iap .rc button{display:block;margin-top:6px;border:0;background:none;color:var(--brand);font-weight:700;font-size:13px;padding:0;cursor:pointer}
-#iap .chips{display:flex;flex-wrap:wrap;gap:8px}
-#iap .chips button{border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
-#iap .dk{background:#17132B;color:#fff;margin:0 10px;border-radius:16px 16px 0 0;overflow:hidden;max-height:0;transition:max-height .3s;font-size:13px}
-#iap .dk.on{max-height:120px;padding:10px 12px}
-#iap .dk label{display:inline-flex;align-items:center;gap:6px;margin:3px 10px 3px 0}
-#iap .dk select{background:#2D2260;color:#fff;border:0;border-radius:8px;padding:4px 6px}
-#iap .tg{align-self:center;border:0;background:none;color:#8A8FA3;font-size:12px;font-weight:700;padding:2px 0;cursor:pointer}
-#iap .bar{display:flex;gap:8px;align-items:center;padding:8px 12px 12px}
-#iap .bar input{flex:1;border:1.5px solid #DDE0E8;border-radius:999px;padding:11px 14px;font-size:16px;outline:none}
-#iap .bar button{border:0;background:var(--brand);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
-</style><div id="iabk"></div><div id="iap" aria-hidden="true"><div class="sh" role="dialog" aria-label="Guía IA de kimedio"><div class="hd"><span>Pregúntame dónde ir</span><button type="button" id="iax" aria-label="Cerrar">×</button></div><div class="ch" id="iach"></div><button type="button" class="tg" id="iatg">Ajustar hora, personas y precio ▴</button><div class="dk" id="iadk"><label>Hora <select><option>Ahora</option><option>20:00</option><option>21:00</option><option>22:00</option></select></label><label>Personas <select><option>2</option><option>4</option><option>6+</option></select></label><label>Precio <select><option>Cualquiera</option><option>€</option><option>€€</option><option>€€€</option></select></label></div><form class="bar" id="iaf"><input id="iain" placeholder="Escribe tu barrio o lo que buscas" autocomplete="off"><button type="submit" aria-label="Enviar">↑</button></form></div></div><script src="ale-config.js"></script>
-<script id="iajs" src="ale-home.js"></script>
+#iap .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;background:#EEF0F3}
+#iap .av{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}
+#iap .hd b{display:block;font-size:17px;line-height:1.1}
+#iap .hd small{display:block;font-size:11.5px;color:var(--ale-mut);margin-top:2px;font-weight:600}
+#iap .rst{margin-left:auto;font-size:12px;font-weight:700;color:var(--ale-mut);padding:0 6px;min-height:44px;min-width:44px;display:flex;align-items:center;border:0;background:none;cursor:pointer}
+#iap .iax{width:44px;height:44px;min-height:44px;border:0;border-radius:50%;background:#fff;color:var(--brand);font-size:22px;cursor:pointer;flex:none;box-shadow:0 2px 8px rgba(45,34,96,.08)}
+#iap .ch{flex:1;overflow-y:auto;padding:6px 16px 14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#iap .m{max-width:84%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.38;font-weight:600;animation:ia-in .25s ease-out both}
+#iap .m.a{align-self:flex-start;background:#fff;border-bottom-left-radius:6px;box-shadow:0 1px 0 rgba(45,34,96,.06),0 4px 12px rgba(45,34,96,.06)}
+#iap .m.u{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+#iap .m.wide{max-width:100%;width:100%;background:none;box-shadow:none;padding:0;animation:none}
+#iap .typ{align-self:flex-start;background:#fff;border-radius:18px;border-bottom-left-radius:6px;padding:14px 16px;display:flex;gap:5px;box-shadow:0 4px 12px rgba(45,34,96,.06)}
+#iap .typ i{width:7px;height:7px;border-radius:50%;background:#B9B5CF;animation:ia-b 1s infinite}
+#iap .typ i:nth-child(2){animation-delay:.15s}#iap .typ i:nth-child(3){animation-delay:.3s}
+@keyframes ia-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes ia-b{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+#iap .qr{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+#iap .qr button,#iap .more{border:1.5px solid var(--brand);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;font-size:14px;background:transparent;color:var(--brand);cursor:pointer}
+#iap .opts{display:flex;justify-content:space-between;gap:2px;margin:2px 0 0;animation:ia-in .25s ease-out both;width:100%}
+#iap .op{width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:800;text-align:center;line-height:1.15;border:0;background:none;color:var(--brand);cursor:pointer;padding:0}
+#iap .op .c{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(45,34,96,.1);display:flex;align-items:center;justify-content:center;transition:.15s}
+#iap .op svg{width:21px;height:21px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#iap .op.on .c{background:var(--ale-or)}
+#iap .cards{display:flex;flex-direction:column;gap:10px}
+#iap .fc{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 1px 0 rgba(45,34,96,.06),0 6px 14px rgba(45,34,96,.07);cursor:pointer;text-align:left;border:0;width:100%;color:inherit}
+#iap .th{flex:0 0 84px;height:84px;border-radius:12px;background:linear-gradient(135deg,hsl(var(--h,200) 55% 62%),hsl(var(--h,200) 55% 48%));display:flex;align-items:center;justify-content:center}
+#iap .th svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+#iap .fb{min-width:0;flex:1}
+#iap .fb h4{margin:0;font-size:15.5px;line-height:1.2;font-weight:800;color:var(--brand)}
+#iap .fb .ad{font-size:12.5px;color:var(--ale-mut);font-weight:600;margin-top:2px}
+#iap .fb .ds{font-size:13px;line-height:1.35;margin:6px 0 0;font-weight:600}
+#iap .fb .rt{font-size:13px;font-weight:700;margin-top:6px}
+#iap .sm{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;font-weight:800;color:var(--brand)}
+#iap .sm i{width:11px;height:11px;border-radius:50%;flex:0 0 11px}
+#iap .sm.g i,#iap .sm.a i{background:var(--ale-gr)}
+#iap .sm.r i{background:var(--ale-rd);border-radius:3px}
+#iap .ac{display:flex;gap:12px;margin-top:4px}
+#iap .ac button,#iap .ac a{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;min-height:44px;padding:0 4px 0 0;border:0;background:none;color:var(--brand);cursor:pointer;text-decoration:none}
+#iap .ac svg{width:24px;height:24px}
+#iap .fil{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ale-mut);margin-bottom:10px}
+#iap .fil b{color:var(--brand)}
+#iap .fil button{color:var(--brand);text-decoration:underline;font-weight:800;margin-left:4px;min-height:44px;padding:0 8px;border:0;background:none;cursor:pointer}
+#iap .empty{background:#fff;border-radius:16px;padding:16px;font-weight:600;font-size:14.5px;line-height:1.4}
+#iap .empty button{margin-top:10px;background:var(--ale-or);color:var(--brand);font-weight:800;border-radius:999px;padding:0 16px;min-height:44px;font-size:14px;border:0;cursor:pointer}
+#iap .ft{background:#EEF0F3;padding:6px 0 10px;border-top:1px solid rgba(45,34,96,.06);flex:none}
+#iap .frow{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
+#iap .frow::-webkit-scrollbar{display:none}
+#iap .chip{position:relative;display:flex;align-items:center;gap:6px;flex:0 0 auto;background:#fff;border-radius:999px;padding:0 14px;min-height:44px;font-size:13.5px;font-weight:800;box-shadow:0 1px 0 rgba(45,34,96,.06),0 3px 8px rgba(45,34,96,.06);border:0;color:var(--brand);cursor:pointer}
+#iap .chip svg{width:10px;height:10px;stroke:var(--brand);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#iap .chip.on{background:var(--brand);color:#fff}
+#iap .chip.on svg{stroke:#fff}
+#iap .chip em{font-style:normal;background:var(--ale-or);color:var(--brand);min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;padding:0 5px}
+#iap .inp{display:flex;align-items:center;gap:8px;padding:0 12px}
+#iap .inp .ib{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 44px;box-shadow:0 3px 8px rgba(45,34,96,.08);border:0;color:var(--brand);cursor:pointer;padding:0}
+#iap .inp .ib svg{width:21px;height:21px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#iap .fld{flex:1;min-width:0;display:flex;align-items:center;background:#fff;border-radius:999px;padding:0 2px 0 16px;height:44px;box-shadow:0 3px 8px rgba(45,34,96,.08)}
+#iap .fld input{flex:1;min-width:0;border:0;outline:0;background:none;font:600 15px Nunito,system-ui,sans-serif;color:var(--brand)}
+#iap .fld input::placeholder{color:#5F6477}
+#iap .fld .mic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;padding:0}
+#iap .fld .mic svg{width:19px;height:19px;stroke:var(--ale-mut);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#iap .fld .mic.on svg{stroke:var(--ale-or)}
+#iap .send{width:44px;height:44px;border-radius:50%;background:var(--ale-or);display:flex;align-items:center;justify-content:center;flex:0 0 44px;box-shadow:0 4px 10px rgba(243,154,43,.4);border:0;cursor:pointer;padding:0}
+#iap .send svg{width:20px;height:20px;stroke:#2D2260;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#iap .lg{margin:8px 16px 0;font-size:12px;line-height:1.3;color:#5F6477;text-align:center;font-weight:600}
+#iap .lg a{color:var(--brand);font-weight:700}
+#iap .scrim{position:absolute;inset:0;background:rgba(238,240,243,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:flex-end;z-index:5}
+#iap .scrim.on{display:flex;animation:ia-in .2s both}
+#iap .sheet{width:100%;margin:0 12px 108px;background:#fff;border-radius:22px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(45,34,96,.22)}
+#iap .sheet h3{margin:0 0 4px;font-size:16px;font-weight:800}
+#iap .row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 2px;min-height:48px;font-size:15.5px;font-weight:700;border-top:1px solid #EEF0F3;text-align:left;border-left:0;border-right:0;border-bottom:0;background:none;color:var(--brand);cursor:pointer}
+#iap .row:first-of-type{border-top:0}
+#iap .ck{width:24px;height:24px;border-radius:50%;border:2px solid #C9CCD8;display:flex;align-items:center;justify-content:center}
+#iap .row.on .ck{background:var(--ale-or);border-color:var(--ale-or)}
+#iap .ck svg{width:13px;height:13px;stroke:var(--brand);stroke-width:3;fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+#iap .row.on .ck svg{opacity:1}
+#iap .done{margin-top:10px;width:100%;background:var(--ale-or);color:#2D2260;font-weight:800;border-radius:999px;padding:12px;min-height:44px;font-size:15px;border:0;cursor:pointer}
+#iap .rst:focus-visible,#iap .iax:focus-visible,#iap .op:focus-visible,#iap .chip:focus-visible,#iap .send:focus-visible,#iap .ib:focus-visible,#iap .mic:focus-visible,#iap .qr button:focus-visible,#iap .fc:focus-visible{outline:2px solid var(--ale-or);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#iap *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+<div id="iabk"></div>
+<div id="iap" aria-hidden="true">
+  <div class="sh" role="dialog" aria-label="Guía Ale de kimedio">
+    <div class="hd">
+      <div class="av" aria-hidden="true">A</div>
+      <div><b>Ale</b><small>Beta · puede cometer errores</small></div>
+      <button type="button" class="rst" id="iarst">Empezar de nuevo</button>
+      <button type="button" class="iax" id="iax" aria-label="Cerrar">×</button>
+    </div>
+    <div class="ch" id="iach" aria-live="polite"></div>
+    <div class="ft">
+      <div class="frow" id="iafrow"></div>
+      <form class="inp" id="iaf" autocomplete="off">
+        <button type="button" class="ib" id="ialoc" aria-label="Usar mi ubicación"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>
+        <div class="fld">
+          <input id="iain" placeholder="Calle, metro, hora, plan…" aria-label="Escribe a Ale">
+          <button type="button" class="mic" id="iamic" aria-label="Dictar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        </div>
+        <button class="send" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="lg" id="ialg">No me des datos personales · aviso legal</p>
+    </div>
+    <div class="scrim" id="iascrim"><div class="sheet" id="iasheet" onclick="event.stopPropagation()"></div></div>
+  </div>
+</div>
+<script src="ale-config.js"></script>
+<script id="iajs" src="ale-home.js?v=20261204-c268"></script>
 
 <style id="narrow">
 @media (min-width:431px){
