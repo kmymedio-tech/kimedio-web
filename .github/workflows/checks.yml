@@ -1,0 +1,22 @@
+name: Comprobaciones del paquete web
+# Se ejecuta en cada cambio hacia produccion o main, y a mano desde la pestana Actions.
+# No despliega nada: solo dice si el paquete esta bien (verde) o mal (rojo).
+on:
+  pull_request:
+    branches: [produccion, main]
+  push:
+    branches: [produccion, main, "diseno-*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paquete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar paquete (Google, secretos, datos, enlaces)
+        run: python3 scripts/check_paquete.py .
