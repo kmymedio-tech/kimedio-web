@@ -812,7 +812,7 @@ svg .pr-sp,svg .pr-st,svg .pr-fl,svg .pr-rg,svg .pr-rec{transform-box:fill-box;t
     <button class="sfilter smap" type="button" aria-label="Mapa" id="hmap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button><button class="sfilter" type="button" aria-label="Filtros"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
     <div class="vib" id="vib" role="group" aria-label="Qué buscas"><button type="button" class="on" data-v="Comer" aria-pressed="true" aria-label="Restaurantes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.2"/><path d="M2.5 4v6M4.5 4v6M2.5 7h2M3.5 10v10M21.5 4c-1.7 1.5-2.5 3.5-2.5 6h2.5v10"/></svg><span class="vib-lb">Restaurantes</span></button><button type="button" data-v="Copas" aria-pressed="false" aria-label="Bares"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4h15L12 12.5z"/><path d="M12 12.5V20M8 20h8"/></svg><span class="vib-lb">Bares</span></button><button type="button" data-v="Dulce" aria-pressed="false" aria-label="Pastelerías"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12.5h11l-1.4 7.5H7.9z"/><path d="M5.5 12.5c0-3 2.5-5.5 6.5-5.5s6.5 2.5 6.5 5.5z"/><circle cx="12" cy="4.4" r="1.3"/></svg><span class="vib-lb">Pastelerías</span></button></div>
   </header>
-  <h1>Los que están cerca de ti</h1>
+  <h1 id="cercaT">Los que están cerca del centro</h1><button type="button" class="ubi-btn" id="ubiBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Usar mi ubicación</button><p class="ubi-msg" id="ubiMsg" hidden></p>
 <div class="strip" id="strip" aria-hidden="true"><div class="city" id="cityF"></div><div class="city" id="cityN"></div><div class="stage"><div class="grp" id="grp"><div class="lay" id="walkL" style="opacity:0"></div><div class="lay" id="walkLL" style="opacity:0"></div><div class="lay" id="idleL"></div></div></div></div>
   <div class="scroller" id="scroller" tabindex="0" aria-label="Locales cerca de ti"></div>
 <svg width="0" height="0" style="position:absolute"><filter id="smvb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0 7"/></filter></svg>
@@ -998,6 +998,11 @@ body.map-on .bnav{z-index:70}
 .fc.pop .simrow .fc .fs{position:static!important;top:auto;right:auto;margin:4px 0 0;justify-content:flex-start;gap:8px}
 .fc.pop .simrow .fc .fs .chip{display:inline-flex}
 .fc.pop .simrow .fc .fs .dist{display:inline!important}
+
+/* C-273: boton «Usar mi ubicacion» (decision 4-dic 23:43) */
+.ubi-btn{align-self:flex-start;width:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:2px 0 6px;padding:0 16px;border-radius:14px;border:0;background:#fff;color:#2D2260;font:800 14px Nunito,system-ui;box-shadow:0 2px 8px rgba(20,14,50,.25);cursor:pointer}
+.ubi-btn[hidden],.ubi-msg[hidden]{display:none}
+.ubi-msg{margin:0 0 6px;font:600 12.5px Nunito,system-ui;color:#D9D6EE}
 </style>
 
 <script id="c252-icons">
@@ -1686,6 +1691,7 @@ function setPos(la,lo){
   window.__located=true;
   try{document.dispatchEvent(new Event("kym-data"))}catch(_){}
 }
+window.kymSetPos=setPos;
 var GK=function(){return window.GEO_KEY||""},gres=[],gq="",gT=0,gcache={},gpend="",gerr="";
 function geoFetch(q){
   if(!GK()||q.length<3)return;
@@ -1926,11 +1932,12 @@ section.top[aria-label="Los mejores puntuados"]{margin-top:16px!important}
     }
     if(tscroll&&window.fcard){
       /* C-273: titulos dinamicos; minimo 10; nunca vacio (decision 4-dic 23:21) */
-      const MINC=10;let thr=4.5,topBase=[];
-      for(const t of [4.5,4.2,4.0]){thr=t;topBase=D.filter(d=>d[3]>=t&&d[4]>100&&(d[6]==="ok"||d[6]==="bad")).sort((a,b)=>b[3]-a[3]||b[4]-a[4]);if(topBase.length>=MINC)break;}
+      const MINC=10;let thr=4.5,topBase=[],rad=Infinity;
+      const dmT=x=>(typeof x.m==="number"?x.m:99999);const orig=window.__located?"de ti":"del centro";
+      outer:for(const r of [1500,3000,Infinity]){for(const t of [4.5,4.2,4.0]){thr=t;rad=r;topBase=D.filter(d=>d[3]>=t&&d[4]>100&&dmT(d)<=r&&(d[6]==="ok"||d[6]==="bad")).sort((a,b)=>b[3]-a[3]||b[4]-a[4]);if(topBase.length>=MINC)break outer;}}
       let topCerr=false;
       if(topBase.length<MINC){topCerr=true;const ex=D.filter(d=>d[3]>=4.0&&d[4]>100&&d[6]==="closed").sort((a,b)=>b[3]-a[3]||b[4]-a[4]);topBase=topBase.concat(ex.slice(0,Math.max(0,MINC-topBase.length)));}
-      try{const tp=document.querySelector('section[aria-label="Los mejores puntuados"] .mband p');if(tp)tp.textContent=topCerr?("Más de 4 y más de 100 reseñas · algunos, cerrados ahora"):("Más de "+String(thr).replace(".",",")+" y más de 100 reseñas");}catch(_){}
+      try{const tp=document.querySelector('section[aria-label="Los mejores puntuados"] .mband p');if(tp)tp.textContent=topCerr?("Más de 4 y más de 100 reseñas · algunos, cerrados ahora"):("Más de "+String(thr).replace(".",",")+" y más de 100 reseñas"+(rad===Infinity?"":(", a menos de "+(rad/1000).toString().replace(".",",")+" km "+orig)));}catch(_){}
       const topOk=topBase.filter(d=>d[6]==="ok"),topBad=topBase.filter(d=>d[6]==="bad"),topCl=topBase.filter(d=>d[6]==="closed");
       const top=[];for(let i=0;i<Math.max(topOk.length,topBad.length);i++){if(topOk[i])top.push(topOk[i]);if(topBad[i])top.push(topBad[i]);}
       topCl.forEach(d=>top.push(d));
@@ -1942,7 +1949,7 @@ section.top[aria-label="Los mejores puntuados"]{margin-top:16px!important}
     if(psc&&window.fcard){
       const abiertos=D.filter(d=>d.prensa&&d[6]!=="closed");let raw=abiertos,prT="Recomendados por la prensa gastronómica";
       const dm=x=>(typeof x.m==="number"?x.m:99999);
-      for(const r of [1500,2000]){const c=abiertos.filter(x=>dm(x)<=r);if(c.length>=10){raw=c;prT="En la prensa, a menos de "+(r/1000).toString().replace(".",",")+" km de la Puerta del Sol";break;}}
+      for(const r of [1500,2000]){const c=abiertos.filter(x=>dm(x)<=r);if(c.length>=10){raw=c;prT="En la prensa, a menos de "+(r/1000).toString().replace(".",",")+" km "+(window.__located?"de ti":"del centro");break;}}
       if(raw===abiertos&&abiertos.length<10){raw=abiertos.concat(D.filter(d=>d.prensa&&d[6]==="closed").sort((a,b)=>dm(a)-dm(b)).slice(0,10-abiertos.length));prT="Recomendados por la prensa · algunos, cerrados ahora";}
       try{const pp=document.querySelector('section[aria-label="Con buena prensa"] > p');if(pp)pp.textContent=prT;}catch(_){}
       const byK={Comer:[],Copas:[],Dulce:[]};raw.forEach(d=>{(byK[d.kind]||byK.Comer).push(d)});
@@ -2147,4 +2154,21 @@ document.addEventListener("click",function(e){
   }
   e.target.closest(".gbar").querySelectorAll(".gseg").forEach(function(x){x.classList.toggle("on",x===g)});
 });
+</script>
+
+<script id="c273-ubi">
+(function(){
+var b=document.getElementById("ubiBtn"),h=document.getElementById("cercaT"),m=document.getElementById("ubiMsg");
+if(!b||!h)return;
+function ok(){h.textContent="Los que están cerca de ti";b.hidden=true;if(m)m.hidden=true}
+if(window.__located)ok();
+document.addEventListener("kym-data",function(){if(window.__located)ok()});
+b.addEventListener("click",function(){
+  if(!navigator.geolocation){if(m){m.textContent="Tu navegador no deja ver la ubicación. Seguimos desde el centro.";m.hidden=false}return}
+  b.disabled=true;
+  navigator.geolocation.getCurrentPosition(function(p){b.disabled=false;if(window.kymSetPos)window.kymSetPos(p.coords.latitude,p.coords.longitude)},
+  function(){b.disabled=false;if(m){m.textContent="No hemos podido ver tu ubicación. Seguimos desde el centro; puedes probar otra vez.";m.hidden=false}},
+  {enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+});
+})();
 </script>
