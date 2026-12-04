@@ -1030,7 +1030,7 @@ window.__HOME_DATA_PROMISE=fetch('home_data.json').then(r=>{if(!r.ok)throw new E
   D=rows.map(r=>{
     const a=[r.nombre||"",r.tipo_comida||"",r.ticket||"—",Number(r.rating)||0,Number(r.reviews)||0,fmt(r.dist_m),r.estado||""];
     a.id=r.id;a.barrio=r.etiqueta_app||"";a.m=r.dist_m==null?99999:r.dist_m;a.kind=(r.tipo_comida==="Dulce"?"Dulce":r.tipo_comida==="Copas"?"Copas":"Comer");a.pet=!!r.pet;a.glu=!!r.glu;
-    a.fotos=r.fotos||[];a.tipos=r.tipos||[];a.prensa=r.prensa||"";a.pr=r.precio||"";a.tel=r.telefono||"";a.reserva=r.reserva_url||"";a.web=r.web_limpia||"";a.address=r.address||"";a.lat=r.lat;a.lng=r.lng;
+    a.fotos=r.fotos||[];a.tipos=(r.tipos||[]).map(function(t){return t==="Latina"?(/argentin|gaucho|malv[oó]n|parrilla|asador|caminito|pampa|tanguito|estancia la adriana|che pibita|la churrasquita/i.test(r.nombre||"")?"Argentina":"Latinoamericana"):t});if(a[1]==="Latina")a[1]=/argentin|gaucho|malv[oó]n|parrilla|asador|caminito|pampa|tanguito|estancia la adriana|che pibita|la churrasquita/i.test(r.nombre||"")?"Argentina":"Latinoamericana";a.prensa=r.prensa||"";a.pr=r.precio||"";a.tel=r.telefono||"";a.reserva=r.reserva_url||"";a.web=r.web_limpia||"";a.address=r.address||"";a.lat=r.lat;a.lng=r.lng;
     a.ocasiones=Array.isArray(r.ocasiones)?r.ocasiones:[];
     a.pt=r.pt||null;
     return a;
