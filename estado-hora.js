@@ -66,6 +66,11 @@
       r[6] = st;
       r.estado = st;
       r.letra = letraAt(r.pt, when.dia, when.hora);
+      // C-280: abierto por horario y sin histograma -> 'sin' (Sin informacion aun); de noche (0-5 h) no aplica.
+      if (st === '' && r.letra === null && when.hora >= 6 && when.hora <= 23) {
+        r[6] = 'sin';
+        r.estado = 'sin';
+      }
     });
     return rows;
   }
@@ -74,7 +79,7 @@
   function visibleMapa(row, when) {
     when = when || madridNow();
     var st = row.estado != null && row.estado !== '' ? row.estado : estadoDe(row, when);
-    if (st !== 'ok' && st !== 'bad') return false;
+    if (st !== 'ok' && st !== 'bad' && st !== 'sin') return false;
     return Number.isFinite(Number(row.lat)) && Number.isFinite(Number(row.lng));
   }
 
