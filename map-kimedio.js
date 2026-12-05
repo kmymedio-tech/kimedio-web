@@ -288,7 +288,7 @@
           '<span class="kcard__top"><b class="kcard__name">' + escapeHtml(x[0] || '') + '</b>' +
           (mn ? '<span class="kcard__min">' + escapeHtml(mn) + '</span>' : '') + '</span>' +
           '<span class="kcard__meta">' + escapeHtml(cocinaOf(x)) + (x.barrio ? ' · ' + escapeHtml(x.barrio) : '') + '</span>' +
-          '<span class="kcard__st">' + statusIconHtml(x.estado === 'ok' ? 'ok' : 'bad', 12) + '<span>' + escapeHtml(st) + '</span></span></button>';
+          '<span class="kcard__st">' + statusIconHtml(x.estado === 'ok' ? 'ok' : 'bad', 13) + '<span>' + escapeHtml(st) + '</span></span></button>';
       }).join('') + '</div>';
   }
 
