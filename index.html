@@ -1376,17 +1376,17 @@ const body=d=>{
   const now=new Date();
   const dia=DAY[now.getDay()];
   const h0=now.getHours();
-  const hours=[18,19,20,21,22,23,0];
-  const segs=hours.map(h=>{
+  const mk=h=>{
     let ch="";
     if(d.pt&&d.pt[dia]&&h>=6){ch=d.pt[dia].charAt(h-6)||""}
-    const st=ch==="V"?"ok":(ch==="R"||ch==="A")?"bad":"";
+    const st=ch==="V"?"ok":(ch==="R"||ch==="A")?"bad":ch==="G"?"cl":"";
     const lab=h===0?"0h":h+"h";const lb=h===h0?"Ahora":lab;
-    const al=st==="ok"?("A las "+lab+" suele haber sitio"):st==="bad"?("A las "+lab+" no suele haber sitio"):("A las "+lab+" sin dato");
+    const al=st==="ok"?("A las "+lab+" suele haber sitio"):st==="bad"?("A las "+lab+" no suele haber sitio"):st==="cl"?("A las "+lab+" cerrado"):("A las "+lab+" sin dato");
     return `<button type="button" class="gseg ${st}${h===h0?" on":""}" data-h="${h}" aria-label="${al}"><i></i><span>${lb}</span></button>`;
-  }).join("");
-  const hrs=hours.map(h=>`<span>${h===0?"0h":h+"h"}</span>`).join("");
-  const oc=`<div class="oc fr"><h4>Cómo suele estar hoy</h4><div class="hint">Toca una hora para ver cómo suele estar</div><div class="gbar two" role="group">${segs}</div><div class="oleg"><span><i class="lg ok"></i>Suele haber sitio</span><span><i class="lg bad"></i>No suele haber sitio</span></div></div>`;
+  };
+  const row=(t,hs)=>`<div class="grow"><b class="gl">${t}</b><div class="gbar two" role="group">${hs.map(mk).join("")}</div></div>`;
+  const abre=(()=>{const f=d.pt&&d.pt[dia];if(!f)return"";const o=[];for(let h=6;h<=23;h++){const c=f.charAt(h-6);if(c&&c!=="G"&&c!==".")o.push(h)}if(!o.length)return"";const rg=[];let i0=o[0],pv=o[0];for(let k=1;k<=o.length;k++){if(o[k]!==pv+1){rg.push([i0,pv+1]);i0=o[k];}pv=o[k]}return "Suele estar abierto hoy: "+rg.map(r=>(r[0]===r[1]-1?"":"de ")+r[0]+(r[1]-r[0]>1?" a ":"")+(r[1]-r[0]>1?(r[1]===24?"24":r[1]):"")+" h").join(" y ").replace(/(\d+) h y/g,"$1 h y")})();
+  const oc=`<div class="oc fr"><h4>Cómo suele estar hoy</h4><div class="hint">Toca una hora para ver cómo suele estar</div>${row("Comida",[12,13,14,15,16,17])}${row("Cena",[18,19,20,21,22,23,0])}${abre?`<div class="hint hor">${abre}</div>`:""}<div class="oleg"><span><i class="lg ok"></i>Suele haber sitio</span><span><i class="lg bad"></i>No suele haber sitio</span><span><i class="lg cl"></i>Cerrado / sin dato</span></div></div>`;
   const acts=`<div class="actrow">${d.reserva?`<a href="${d.reserva}" target="_blank" rel="noopener" aria-label="Reservar">${cal}</a>`:""}${d.tel?`<a href="tel:${d.tel}" aria-label="Llamar"><i>${I.tel}</i></a>`:""}${d.web?`<a href="${d.web}" target="_blank" rel="noopener" aria-label="Web"><i>${GLOBE}</i></a>`:""}<button type="button" class="share" aria-label="Compartir"><i>${SHARE}</i></button></div>`;
   const ocList=(d.ocasiones||[]).slice(0,4);
   const ocPlan=ocList.length?`<div class="ocplan"><span class="ocplan-l">Buen plan para:</span> ${ocList.map(o=>`<button type="button" class="ocpill" data-oc="${o.c||o.n}">${String(o.n||"").toLowerCase()}</button>`).join(" · ")}</div>`:"";
@@ -2098,6 +2098,38 @@ document.addEventListener("kym-data",paintLists);
 <script src="ale-config.js"></script>
 <script id="iajs" src="ale-home.js?v=20261204-c268"></script>
 
+<style id="c273-hist">
+.fc.pop .grow{margin-top:8px}.fc.pop .grow .gl{display:block;font:800 13px Nunito,system-ui;color:#2D2260;margin:0 0 2px}
+.fc.pop .gbar.two .gseg.cl i{background:repeating-linear-gradient(135deg,#E3E5EB 0 5px,#D5D8DF 5px 10px)}
+.fc.pop .oleg .lg.cl{background:#D5D8DF;border:1px solid #9AA0B0;border-radius:3px;box-sizing:border-box}
+.fc.pop .oc .hint.hor{margin:8px 0 0;font-weight:700}
+.msheet .mbnav{height:auto!important;position:absolute;bottom:0}
+.msheet .mbnav button{color:#5F6477!important;font-size:12px!important;padding:8px 0 7px!important}
+.msheet .mbnav button[aria-current="page"]{color:#2D2260!important}
+.msheet .mbnav svg{width:24px!important;height:24px!important}
+</style>
+<script id="c273-kb">
+(function(){
+var vv=window.visualViewport,iap=document.getElementById("iap");if(!vv||!iap)return;
+function fit(){
+ var sh=iap.querySelector(".sh");if(!sh)return;
+ var kb=window.innerHeight-vv.height-vv.offsetTop;
+ if(kb>80&&iap.classList.contains("on")){
+  iap.style.bottom=kb+"px";
+  sh.style.height=Math.min(vv.height-8,820)+"px";
+  sh.style.paddingBottom="0";
+  iap.classList.add("kb");
+  var ch=document.getElementById("iach");if(ch)setTimeout(function(){ch.scrollTop=ch.scrollHeight},60);
+ }else{
+  iap.style.bottom="";sh.style.height="";sh.style.paddingBottom="";iap.classList.remove("kb");
+ }
+}
+vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);
+document.addEventListener("focusin",function(e){if(e.target&&e.target.closest&&e.target.closest("#iap"))setTimeout(fit,250)});
+document.addEventListener("focusout",function(){setTimeout(fit,250)});
+})();
+</script>
+<style id="c273-kb-css">#iap.kb .sh{border-radius:18px 18px 0 0}#iap.kb .hd{padding:8px 16px 4px}#iap.kb .hd small{display:none}</style>
 <style id="narrow">
 @media (min-width:431px){
 .bnav{background:transparent;border-top:0;pointer-events:none}
@@ -2155,7 +2187,7 @@ document.addEventListener("click",function(e){
   if(box){
     box.textContent=st==="ok"?("A las "+lab+" suele haber sitio"):st==="bad"?("A las "+lab+" no suele haber sitio"):("A las "+lab+" no hay dato");
   }
-  e.target.closest(".gbar").querySelectorAll(".gseg").forEach(function(x){x.classList.toggle("on",x===g)});
+  e.target.closest(".oc").querySelectorAll(".gseg").forEach(function(x){x.classList.toggle("on",x===g)});
 });
 </script>
 
