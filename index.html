@@ -812,9 +812,9 @@ svg .pr-sp,svg .pr-st,svg .pr-fl,svg .pr-rg,svg .pr-rec{transform-box:fill-box;t
     <button class="sfilter smap" type="button" aria-label="Mapa" id="hmap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button><button class="sfilter" type="button" aria-label="Filtros"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
     <div class="vib" id="vib" role="group" aria-label="Qué buscas"><button type="button" class="on" data-v="Comer" aria-pressed="true" aria-label="Restaurantes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.2"/><path d="M2.5 4v6M4.5 4v6M2.5 7h2M3.5 10v10M21.5 4c-1.7 1.5-2.5 3.5-2.5 6h2.5v10"/></svg><span class="vib-lb">Restaurantes</span></button><button type="button" data-v="Copas" aria-pressed="false" aria-label="Bares"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4h15L12 12.5z"/><path d="M12 12.5V20M8 20h8"/></svg><span class="vib-lb">Bares</span></button><button type="button" data-v="Dulce" aria-pressed="false" aria-label="Pastelerías"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12.5h11l-1.4 7.5H7.9z"/><path d="M5.5 12.5c0-3 2.5-5.5 6.5-5.5s6.5 2.5 6.5 5.5z"/><circle cx="12" cy="4.4" r="1.3"/></svg><span class="vib-lb">Pastelerías</span></button></div>
   </header>
-  <div class="cerca-row"><h1 id="cercaT">Los que están cerca del centro</h1><button type="button" class="ubi-btn" id="ubiBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Usar mi ubicación</button></div><p class="ubi-msg" id="ubiMsg" hidden></p>
+  <div class="cerca-row"><h1 id="cercaT">Los que están cerca</h1></div><p class="ubi-msg" id="ubiMsg" hidden></p>
 <div class="strip" id="strip" aria-hidden="true"><div class="city" id="cityF"></div><div class="city" id="cityN"></div><div class="stage"><div class="grp" id="grp"><div class="lay" id="walkL" style="opacity:0"></div><div class="lay" id="walkLL" style="opacity:0"></div><div class="lay" id="idleL"></div></div></div></div>
-  <div class="scroller" id="scroller" tabindex="0" aria-label="Locales cerca de ti"></div>
+  <div class="scroller" id="scroller" tabindex="0" aria-label="Locales cerca de ti"></div><p class="cerca-note" id="cercaNote">De momento te enseñamos los del centro de Madrid. Comparte tu ubicación y te mostramos los que tienes más cerca de ti.</p>
 <svg width="0" height="0" style="position:absolute"><filter id="smvb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0 7"/></filter></svg>
 <section class="smsec" aria-label="Juego del azar">
 <h1 class="smt">¿No sabes dónde comer? Que la suerte decida</h1>
@@ -822,7 +822,7 @@ svg .pr-sp,svg .pr-st,svg .pr-fl,svg .pr-rg,svg .pr-rec{transform-box:fill-box;t
 <div class="smst" id="smstage"><div class="smm" id="smmach"><div class="smbox" aria-hidden="true"><i class="sma l"></i><i class="sma r"></i></div><svg class="smbk" viewBox="0 0 360 196" aria-hidden="true"><rect x="4" y="12" width="110" height="172" rx="4" fill="#6A5DB8"/><rect x="4" y="12" width="106" height="168" rx="4" fill="#120c36"/><rect x="9" y="17" width="100" height="162" rx="2" fill="#fff"/><rect x="125" y="12" width="110" height="172" rx="4" fill="#6A5DB8"/><rect x="125" y="12" width="106" height="168" rx="4" fill="#120c36"/><rect x="130" y="17" width="100" height="162" rx="2" fill="#fff"/><rect x="246" y="12" width="110" height="172" rx="4" fill="#6A5DB8"/><rect x="246" y="12" width="106" height="168" rx="4" fill="#120c36"/><rect x="251" y="17" width="100" height="162" rx="2" fill="#fff"/></svg><div class="smlv" id="smlv"><svg viewBox="0 0 14 120" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="11" height="117" rx="5.5" fill="#fff" stroke="#fff" stroke-width="0"/></svg></div><div class="smbl" id="smbl"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#F39A2B"/><path d="M14 23a15 15 0 0 1 11-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="smw" id="smwin"><div class="smr"><div class="smd"></div></div><div class="smr"><div class="smd"></div></div><div class="smr"><div class="smd"></div></div></div><svg class="smfr" viewBox="0 0 360 196" aria-hidden="true"><defs><linearGradient id="smsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120c36" stop-opacity=".6"/><stop offset=".26" stop-color="#120c36" stop-opacity="0"/><stop offset=".74" stop-color="#120c36" stop-opacity="0"/><stop offset="1" stop-color="#120c36" stop-opacity=".5"/></linearGradient><linearGradient id="smgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="9" y="17" width="100" height="162" rx="2" fill="url(#smsh)"/><rect x="130" y="17" width="100" height="162" rx="2" fill="url(#smsh)"/><rect x="251" y="17" width="100" height="162" rx="2" fill="url(#smsh)"/><path class="smgl" d="M11 19 H107 V77 Q59 49 11 103 Z" fill="url(#smgl)"/><path class="smgl2" d="M93 24 Q104 70 93 150" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><path class="smgl" d="M132 19 H228 V77 Q180 49 132 103 Z" fill="url(#smgl)"/><path class="smgl2" d="M214 24 Q225 70 214 150" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><path class="smgl" d="M253 19 H349 V77 Q301 49 253 103 Z" fill="url(#smgl)"/><path class="smgl2" d="M335 24 Q346 70 335 150" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/></svg><button type="button" class="smgo" id="smgo">Pulsar</button></div>
 <p class="smmsg" id="smmsg"></p>
 </section>
-<section class="top" aria-label="Con buena prensa"><h2>Con buena prensa</h2><p>Recomendados por la prensa gastronómica</p><div class="pr-wrap" aria-hidden="true"><div class="pr-rail" id="prrail"><div class="pr-track" id="prtrack"><div class="pr-floor"></div>
+<section class="top" aria-label="Con buena prensa"><h2>Con buena prensa</h2><p>Restaurantes recomendados por la prensa gastronómica. Dinos tu ubicación y encontramos los que tienes más cerca de ti.</p><div class="pr-wrap" aria-hidden="true"><div class="pr-rail" id="prrail"><div class="pr-track" id="prtrack"><div class="pr-floor"></div>
 <div class="pr-scn"><div class="pr-sc" style="--im:url(pr/n03.webp);transform-origin:50% 97.0%;transform:translateY(0.0%) scale(0.88)"><div class="pr-bg"></div><img loading="lazy" decoding="async" class="pr-lay pr-body4" alt="" src="pr/L1.webp" style="left:38.38%;top:2.34%;width:33.59%;height:50.00%;transform-origin:51.5% 96.9%"><svg viewBox="0 0 100 75" aria-hidden="true"><path class="pr-sp pr-m4 pr-nz" style="animation-delay:0s" transform="translate(51.0 5.0) scale(1.2)" d="M0,-3 L.8,-.8 L3,0 L.8,.8 L0,3 L-.8,.8 L-3,0 L-.8,-.8Z"/><path class="pr-sp pr-m4 pr-nz" style="animation-delay:0.15s" transform="translate(56.1 2.0) scale(0.9)" d="M0,-3 L.8,-.8 L3,0 L.8,.8 L0,3 L-.8,.8 L-3,0 L-.8,-.8Z"/><path class="pr-sp pr-m4 pr-nz" style="animation-delay:0.3s" transform="translate(60.5 5.8) scale(0.75)" d="M0,-3 L.8,-.8 L3,0 L.8,.8 L0,3 L-.8,.8 L-3,0 L-.8,-.8Z"/><path class="pr-sp pr-nz" style="animation-delay:0.3s" transform="translate(34.1 27.0) scale(0.9)" d="M0,-3 L.8,-.8 L3,0 L.8,.8 L0,3 L-.8,.8 L-3,0 L-.8,-.8Z"/><path class="pr-sp pr-nz" style="animation-delay:1.0s" transform="translate(38.0 25.0) scale(0.65)" d="M0,-3 L.8,-.8 L3,0 L.8,.8 L0,3 L-.8,.8 L-3,0 L-.8,-.8Z"/><path class="pr-sp pr-nz" style="animation-delay:1.7s" transform="translate(30.5 25.5) scale(0.55)" d="M0,-3 L.8,-.8 L3,0 L.8,.8 L0,3 L-.8,.8 L-3,0 L-.8,-.8Z"/></svg></div></div>
 <div class="pr-scn"><div class="pr-sc" style="--im:url(pr/n04.webp);transform-origin:50% 97.0%;transform:translateY(0.0%) scale(1.0)"><div class="pr-bg"></div><img loading="lazy" decoding="async" class="pr-lay pr-hand1" alt="" src="pr/L2.webp" style="left:63.77%;top:21.22%;width:13.96%;height:22.01%;transform-origin:18.9% 92.9%"><svg viewBox="0 0 100 75" aria-hidden="true"><path class="pr-st" style="animation-delay:0.0s" d="M75.2,27.8 q1.4,-2.2 0,-4.4 t0,-4.4"/><path class="pr-st" style="animation-delay:0.8s" d="M77.6,27.8 q1.4,-2.2 0,-4.4 t0,-4.4"/><path class="pr-st" style="animation-delay:1.6s" d="M80.0,27.8 q1.4,-2.2 0,-4.4 t0,-4.4"/><circle class="pr-rg" cx="46.9" cy="17.6" r="3"/></svg></div></div>
 <div class="pr-scn"><div class="pr-sc" style="--im:url(pr/n05.webp);transform-origin:50% 97.0%;transform:translateY(0.0%) scale(0.85)"><div class="pr-bg"></div><svg viewBox="0 0 100 75" aria-hidden="true"><g class="pr-fl" style="animation-delay:0s"><line x1="46.09" y1="20.02" x2="50.41" y2="20.02"/><line x1="45.17" y1="22.23" x2="48.23" y2="25.28"/><line x1="42.97" y1="23.14" x2="42.97" y2="27.46"/><line x1="40.76" y1="22.23" x2="37.71" y2="25.28"/><line x1="39.85" y1="20.02" x2="35.53" y2="20.02"/><line x1="40.76" y1="17.81" x2="37.71" y2="14.76"/><line x1="42.97" y1="16.90" x2="42.97" y2="12.58"/><line x1="45.17" y1="17.81" x2="48.23" y2="14.76"/></g><g class="pr-fl" style="animation-delay:0.45s"><line x1="40.91" y1="24.41" x2="44.15" y2="24.41"/><line x1="40.23" y1="26.07" x2="42.52" y2="28.36"/><line x1="38.57" y1="26.75" x2="38.57" y2="29.99"/><line x1="36.92" y1="26.07" x2="34.63" y2="28.36"/><line x1="36.23" y1="24.41" x2="32.99" y2="24.41"/><line x1="36.92" y1="22.76" x2="34.63" y2="20.47"/><line x1="38.57" y1="22.07" x2="38.57" y2="18.83"/><line x1="40.23" y1="22.76" x2="42.52" y2="20.47"/></g><g class="pr-fl" style="animation-delay:0.9s"><line x1="49.70" y1="23.44" x2="52.94" y2="23.44"/><line x1="49.02" y1="25.09" x2="51.31" y2="27.38"/><line x1="47.36" y1="25.78" x2="47.36" y2="29.02"/><line x1="45.71" y1="25.09" x2="43.42" y2="27.38"/><line x1="45.02" y1="23.44" x2="41.78" y2="23.44"/><line x1="45.71" y1="21.78" x2="43.42" y2="19.49"/><line x1="47.36" y1="21.10" x2="47.36" y2="17.86"/><line x1="49.02" y1="21.78" x2="51.31" y2="19.49"/></g><path class="pr-st" style="animation-delay:0.0s" d="M39.1,36.6 q1.4,-2.2 0,-4.4 t0,-4.4"/><path class="pr-st" style="animation-delay:0.8s" d="M41.5,36.6 q1.4,-2.2 0,-4.4 t0,-4.4"/><path class="pr-st" style="animation-delay:1.6s" d="M43.9,36.6 q1.4,-2.2 0,-4.4 t0,-4.4"/></svg></div></div>
@@ -835,7 +835,7 @@ svg .pr-sp,svg .pr-st,svg .pr-fl,svg .pr-rg,svg .pr-rec{transform-box:fill-box;t
 
   <section class="top" aria-label="Los mejores puntuados">
     <div class="mband"><h2>Los mejores puntuados</h2>
-    <p>Más de 4,5 y más de 100 reseñas</p>
+    <p>Más de 4,5 y más de 100 reseñas en Google. Dinos tu ubicación y te enseñamos los más cercanos.</p>
     <div class="strip" id="strip2" aria-hidden="true"><div class="city" id="cityF2"></div><div class="city" id="cityN2"></div><canvas id="stars" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas></div>
     <div class="tscroll2" id="tscroll"></div></div>
   </section>
@@ -1240,7 +1240,7 @@ const FD=[
  {k:"glu",ic:"wheat",lb:"Gluten free",toggle:true,on:()=>sel.glu}];
 document.addEventListener("kym-data",()=>{if(!D.some(d=>d[6]==="ok")){const i=FD.findIndex(f=>f.k==="free");if(i>-1)FD.splice(i,1);try{renderFan()}catch(_){}}});
 const fab=document.createElement("div");fab.className="ffab";
-fab.innerHTML=`<div class="fscrim"></div><div class="fwrap"><div class="ffan"></div><div class="fcard" role="dialog" aria-label="Filtro"><div class="fch"><button type="button" class="fback" aria-label="Volver">${IC.back}</button><span class="fti"></span></div><div class="fopts"></div><button type="button" class="fgo"></button></div><button type="button" class="fbtn" aria-label="Mapa" aria-expanded="false"><span class="fi">${SV('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>')}</span><span class="fx">${IC.x}</span><span class="flab">Mapa</span><span class="flc">Cerrar</span><b class="fbadge"></b></button></div>`;
+fab.innerHTML=`<div class="fscrim"></div><div class="fwrap"><div class="ffan"></div><div class="fcard" role="dialog" aria-label="Filtro"><div class="fch"><button type="button" class="fback" aria-label="Volver">${IC.back}</button><span class="fti"></span></div><div class="fopts"></div><button type="button" class="fgo"></button></div><button type="button" class="fbtn" aria-label="Usar mi ubicación" aria-expanded="false"><span class="fi">${SV('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')}</span><span class="fx">${IC.x}</span><span class="flab">Ubicación</span><span class="flc">Cerrar</span><b class="fbadge"></b></button></div>`;
 document.body.appendChild(fab);
 const fan=fab.querySelector(".ffan"),fcard=fab.querySelector(".fcard"),fopts=fab.querySelector(".fopts"),fgo=fab.querySelector(".fgo"),fbtn=fab.querySelector(".fbtn"),fbadge=fab.querySelector(".fbadge"),fti=fab.querySelector(".fti");
 let curF=null;
@@ -1262,7 +1262,7 @@ function renderCard(){
 }
 function goLabel(){const n=pool().length;fgo.disabled=!n;fgo.textContent=n?`${n} ${n===1?"sitio":"sitios"}`:"Quita algún filtro";}
 function setOpen(v){fab.classList.toggle("open",v);fbtn.setAttribute("aria-expanded",v);if(!v){fab.classList.remove("pane");curF=null;}else renderFan();}
-fbtn.onclick=()=>fab.classList.contains("open")?setOpen(false):window.openMap();
+fbtn.onclick=()=>fab.classList.contains("open")?setOpen(false):(window.kymLocate&&window.kymLocate());
 document.querySelector(".sfilter:not(.smap)")?.addEventListener("click",()=>setOpen(true));
 fab.querySelector(".fscrim").onclick=()=>{if(fab.classList.contains("pane")){fab.classList.remove("pane");curF=null;renderFan();}else setOpen(false);};
 fgo.onclick=()=>{fab.classList.remove("pane");curF=null;renderFan();};
@@ -1940,7 +1940,7 @@ section.top[aria-label="Los mejores puntuados"]{margin-top:16px!important}
       outer:for(const r of [1500,3000,Infinity]){for(const t of [4.5,4.2,4.0]){thr=t;rad=r;topBase=D.filter(d=>d[3]>=t&&d[4]>100&&dmT(d)<=r&&(d[6]==="ok"||d[6]==="bad")).sort((a,b)=>b[3]-a[3]||b[4]-a[4]);if(topBase.length>=MINC)break outer;}}
       let topCerr=false;
       if(topBase.length<MINC){topCerr=true;const ex=D.filter(d=>d[3]>=4.0&&d[4]>100&&d[6]==="closed").sort((a,b)=>b[3]-a[3]||b[4]-a[4]);topBase=topBase.concat(ex.slice(0,Math.max(0,MINC-topBase.length)));}
-      try{const tp=document.querySelector('section[aria-label="Los mejores puntuados"] .mband p');if(tp)tp.textContent=topCerr?("Más de 4 y más de 100 reseñas · algunos, cerrados ahora"):("Más de "+String(thr).replace(".",",")+" y más de 100 reseñas"+(rad===Infinity?"":(", a menos de "+(rad/1000).toString().replace(".",",")+" km "+orig)));}catch(_){}
+      try{const tp=document.querySelector('section[aria-label="Los mejores puntuados"] .mband p');if(tp)tp.textContent=(topCerr?"Más de 4 y más de 100 reseñas en Google. Algunos, cerrados ahora. ":"Más de "+String(thr).replace(".",",")+" y más de 100 reseñas en Google. ")+(window.__located?"Los más cercanos a ti, primero.":"Dinos tu ubicación y te enseñamos los más cercanos.");}catch(_){}
       const topOk=topBase.filter(d=>d[6]==="ok"),topBad=topBase.filter(d=>d[6]==="bad"),topCl=topBase.filter(d=>d[6]==="closed");
       const top=[];for(let i=0;i<Math.max(topOk.length,topBad.length);i++){if(topOk[i])top.push(topOk[i]);if(topBad[i])top.push(topBad[i]);}
       topCl.forEach(d=>top.push(d));
@@ -1950,10 +1950,10 @@ section.top[aria-label="Los mejores puntuados"]{margin-top:16px!important}
     }
     const psc=document.getElementById("pscroll");
     if(psc&&window.fcard){
-      const abiertos=D.filter(d=>d.prensa&&d[6]!=="closed");let raw=abiertos,prT="Recomendados por la prensa gastronómica";
+      const abiertos=D.filter(d=>d.prensa&&d[6]!=="closed");const PRC=window.__located?"Restaurantes recomendados por la prensa gastronómica, los más cercanos a ti primero.":"Restaurantes recomendados por la prensa gastronómica. Dinos tu ubicación y encontramos los que tienes más cerca de ti.";let raw=abiertos,prT=PRC;
       const dm=x=>(typeof x.m==="number"?x.m:99999);
-      for(const r of [1500,2000]){const c=abiertos.filter(x=>dm(x)<=r);if(c.length>=10){raw=c;prT="En la prensa, a menos de "+(r/1000).toString().replace(".",",")+" km "+(window.__located?"de ti":"del centro");break;}}
-      if(raw===abiertos&&abiertos.length<10){raw=abiertos.concat(D.filter(d=>d.prensa&&d[6]==="closed").sort((a,b)=>dm(a)-dm(b)).slice(0,10-abiertos.length));prT="Recomendados por la prensa · algunos, cerrados ahora";}
+      for(const r of [1500,2000]){const c=abiertos.filter(x=>dm(x)<=r);if(c.length>=10){raw=c;prT=PRC;break;}}
+      if(raw===abiertos&&abiertos.length<10){raw=abiertos.concat(D.filter(d=>d.prensa&&d[6]==="closed").sort((a,b)=>dm(a)-dm(b)).slice(0,10-abiertos.length));prT=PRC+" Algunos, cerrados ahora.";}
       try{const pp=document.querySelector('section[aria-label="Con buena prensa"] > p');if(pp)pp.textContent=prT;}catch(_){}
       const byK={Comer:[],Copas:[],Dulce:[]};raw.forEach(d=>{(byK[d.kind]||byK.Comer).push(d)});
       Object.keys(byK).forEach(k=>byK[k].sort((a,b)=>b[3]-a[3]));
@@ -2161,18 +2161,19 @@ document.addEventListener("click",function(e){
 
 <script id="c273-ubi">
 (function(){
-var b=document.getElementById("ubiBtn"),h=document.getElementById("cercaT"),m=document.getElementById("ubiMsg");
-if(!b||!h)return;
-function ok(){h.textContent="Los que están cerca de ti";b.hidden=true;if(m)m.hidden=true}
+var h=document.getElementById("cercaT"),n=document.getElementById("cercaNote"),t,busy=false;
+function toast(x){var e=document.getElementById("kym-toast");if(!e){e=document.createElement("div");e.id="kym-toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=x;e.classList.add("on");clearTimeout(t);t=setTimeout(function(){e.classList.remove("on")},4200)}
+function ok(){if(h)h.textContent="Los que están cerca de ti";if(n)n.hidden=true;var f=document.querySelector(".ffab");if(f)f.classList.add("loc")}
 if(window.__located)ok();
 document.addEventListener("kym-data",function(){if(window.__located)ok()});
-b.addEventListener("click",function(){
-  if(!navigator.geolocation){if(m){m.textContent="Tu navegador no deja ver la ubicación. Seguimos desde el centro.";m.hidden=false}return}
-  b.disabled=true;
-  navigator.geolocation.getCurrentPosition(function(p){b.disabled=false;if(window.kymSetPos)window.kymSetPos(p.coords.latitude,p.coords.longitude)},
-  function(){b.disabled=false;if(m){m.textContent="No hemos podido ver tu ubicación. Seguimos desde el centro; puedes probar otra vez.";m.hidden=false}},
+window.kymLocate=function(){
+  if(busy)return;
+  if(!navigator.geolocation){toast("Tu navegador no deja ver la ubicación. Seguimos con el centro.");return}
+  busy=true;var f=document.querySelector(".ffab");if(f)f.classList.add("busy");
+  navigator.geolocation.getCurrentPosition(function(p){busy=false;if(f)f.classList.remove("busy");if(window.kymSetPos)window.kymSetPos(p.coords.latitude,p.coords.longitude)},
+  function(){busy=false;if(f)f.classList.remove("busy");toast("No hemos podido ver dónde estás. Seguimos con el centro; puedes probar otra vez.")},
   {enableHighAccuracy:true,timeout:10000,maximumAge:60000});
-});
+};
 })();
 </script>
 
@@ -2258,4 +2259,15 @@ h2{font-size:22px;line-height:28px}
 .msheet .knear__row{padding-left:calc(50% - 125px);padding-right:calc(50% - 125px)}
 #sq{font-size:16px}
 .bnav button,.msheet .mbnav button{font-size:12px}
+
+/* C-273 5-dic 11:18: copy de todas las secciones mas grande, nota bajo el carrusel, ubicacion flotante */
+.top p,.mband p,section[aria-label="Con buena prensa"]>p{font-size:16px!important;line-height:22px!important}
+.cerca-note{margin:8px 0 2px;color:#D9D6EE;font:600 15px/21px Nunito,system-ui}.cerca-note[hidden]{display:none}
+.ubi-msg{font-size:15px}
+.sms{font-size:15px!important}
+.smmsg{font-size:15px}
+.ffab.loc:not(.open) .fbtn{display:none}
+.ffab.busy .fbtn{opacity:.6;pointer-events:none}
+#kym-toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:90;max-width:calc(100% - 40px);padding:10px 14px;border-radius:14px;background:#2D2260;color:#fff;font:700 14px/19px Nunito,system-ui;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#kym-toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
