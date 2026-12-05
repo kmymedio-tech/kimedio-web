@@ -267,7 +267,7 @@
   function minOf(x) {
     var m = Number(x.m);
     if (!Number.isFinite(m)) return '';
-    return Math.max(1, Math.round(m / 80)) + (nearMode ? ' min andando' : ' min');
+    return Math.max(1, Math.round(m / 80)) + ' min';
   }
 
   function phraseOf(x) { return x.estado === 'ok' ? 'Suele haber sitio' : 'No suele haber sitio'; }
@@ -648,6 +648,7 @@
       peekId = null; focusId = null;
       if (map && prevView) { progMap(900); map.setView([prevView.lat, prevView.lng], prevView.z, { animate: true }); }
       setNear(false);
+      syncNearBtn();
       refreshCarousel();
       rebuild();
       return;
@@ -671,11 +672,113 @@
         map.setView([lat, lng], 15, { animate: true });
         setUserDot(lat, lng);
         setNear(true);
+        syncNearBtn();
         carRows = computeCarRows(null);
         renderCarousel();
         rebuild();
       });
     }, fail, { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 });
+  }
+
+  function syncNearBtn() {
+    var b = document.getElementById('mnear');
+    if (!b) return;
+    b.classList.toggle('on', !!nearMode);
+    b.setAttribute('aria-pressed', nearMode ? 'true' : 'false');
+  }
+
+  function normQ(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
+
+  function closeSearch() {
+    var d = document.getElementById('msearch'), sc = document.getElementById('msqs');
+    if (d) d.hidden = true;
+    if (sc) sc.hidden = true;
+    var q = document.getElementById('msq');
+    if (q) q.blur();
+  }
+
+  function barriosList() {
+    var cnt = {};
+    (window.DD || []).forEach(function (r) { if (r.barrio) cnt[r.barrio] = (cnt[r.barrio] || 0) + 1; });
+    return Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+  }
+
+  function qRow(kind, id, title, sub, icon) {
+    return '<button type="button" class="msq-row' + (kind === 'near' ? ' msq-row--near' : '') + '" role="option" data-k="' + kind + '" data-id="' + escapeHtml(id) + '"><i>' + icon + '</i><span><b>' + escapeHtml(title) + '</b>' + (sub ? '<small>' + escapeHtml(sub) + '</small>' : '') + '</span></button>';
+  }
+
+  var ICN_NEAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D2260" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+  var ICN_PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D2260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  var ICN_FORK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D2260" stroke-width="2" stroke-linecap="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M7 3v5M11 3v5M16 21V3c-2 1-3 4-3 7 0 2 1 3 3 3"/></svg>';
+
+  function renderSearch() {
+    var list = document.getElementById('msql'), q = normQ((document.getElementById('msq') || {}).value);
+    if (!list) return;
+    var h = '';
+    if (!q) {
+      h += qRow('near', 'near', nearMode ? 'Quitar «cerca de mí»' : 'Cerca de mí', nearMode ? 'Ahora solo ves lo cercano' : 'Ver lo que hay libre ahora a tu alrededor', ICN_NEAR);
+      h += '<div class="msearch__h">Barrios</div>' + barriosList().slice(0, 8).map(function (b) { return qRow('barrio', b, b, 'Barrio', ICN_PIN); }).join('');
+    } else {
+      var bs = barriosList().filter(function (b) { return normQ(b).indexOf(q) !== -1; }).slice(0, 3);
+      var ls = (window.DD || []).filter(function (r) { return normQ(r[0]).indexOf(q) !== -1 && Number.isFinite(Number(r.lat)); })
+        .sort(function (a, b) { return importanceOf(b) - importanceOf(a); }).slice(0, 6);
+      h += bs.map(function (b) { return qRow('barrio', b, b, 'Barrio', ICN_PIN); }).join('');
+      h += ls.map(function (r) { return qRow('local', r.id, r[0], [r.barrio, cocinaOf(r)].filter(Boolean).join(' · '), ICN_FORK); }).join('');
+      if (!h) h = '<div class="msearch__h">Nada con «' + escapeHtml(((document.getElementById('msq') || {}).value) || '') + '»</div>';
+    }
+    list.innerHTML = h;
+  }
+
+  function openSearch() {
+    var d = document.getElementById('msearch'), sc = document.getElementById('msqs'), q = document.getElementById('msq');
+    if (!d) return;
+    d.hidden = false; sc.hidden = false;
+    if (q) { q.value = ''; }
+    renderSearch();
+    if (q) setTimeout(function () { q.focus(); }, 60);
+  }
+
+  function pickSearch(kind, id) {
+    closeSearch();
+    if (kind === 'near') { nearToggle(); return; }
+    ensureMap().then(function () {
+      if (nearMode) { nearMode = false; nearCenter = null; if (userMarker) { map.removeLayer(userMarker); userMarker = null; } setNear(false); syncNearBtn(); }
+      progMap(1000);
+      if (kind === 'barrio') {
+        var rs = (window.DD || []).filter(function (r) { return r.barrio === id && Number.isFinite(Number(r.lat)); });
+        if (!rs.length) return;
+        var la = rs.reduce(function (a, r) { return a + Number(r.lat); }, 0) / rs.length;
+        var lo = rs.reduce(function (a, r) { return a + Number(r.lng); }, 0) / rs.length;
+        peekId = null; focusId = null;
+        map.setView([la, lo], 16, { animate: false });
+        refreshCarousel(); rebuild();
+      } else {
+        var r = (window.DD || []).find(function (x) { return x.id === id; });
+        if (!r) return;
+        map.setView([r.lat, r.lng], 17, { animate: false });
+        peekId = r.id; focusId = r.id;
+        carRows = computeCarRows(r);
+        renderCarousel(); centerCard(r.id, false);
+        rebuild();
+      }
+    });
+  }
+
+  function initSearch() {
+    var d = document.getElementById('msearch');
+    if (!d || d.dataset.wired) return;
+    d.dataset.wired = '1';
+    var q = document.getElementById('msq');
+    q.addEventListener('input', renderSearch);
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSearch(); });
+    document.getElementById('msqx').addEventListener('click', closeSearch);
+    document.getElementById('msqs').addEventListener('click', closeSearch);
+    document.getElementById('msql').addEventListener('click', function (e) {
+      var b = e.target.closest('.msq-row');
+      if (b) pickSearch(b.getAttribute('data-k'), b.getAttribute('data-id'));
+    });
+    var nb = document.getElementById('mnear');
+    if (nb) nb.addEventListener('click', nearToggle);
   }
 
   function open(opts) {
@@ -687,6 +790,7 @@
       if (opts.center) nearCenter = { lat: opts.center.lat, lng: opts.center.lng };
     }
     ensureMap().then(function () {
+      syncNearBtn();
       setTimeout(function () {
         map.invalidateSize();
         progMap(900);
@@ -790,6 +894,7 @@
 
   function wireUi() {
     wireFilterStrip();
+    initSearch();
     var near = document.getElementById('knear');
     if (near && !near.dataset.wired) {
       near.dataset.wired = '1';
@@ -903,6 +1008,7 @@
     setGrayIntensity: setGrayIntensity,
     locateMe: locateMe,
     nearToggle: nearToggle,
+    openSearch: openSearch,
     statusIconHtml: statusIconHtml,
     getTileLoadCount: function () { return tileLoadCount; },
     getZoom: function () { return map ? map.getZoom() : null; },
