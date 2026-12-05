@@ -1026,7 +1026,7 @@ body.map-on .bnav{z-index:70}
 </script>
 <script>
 var D=[];
-window.__HOME_DATA_PROMISE=fetch('home_data.json').then(r=>{if(!r.ok)throw new Error('home_data '+r.status);return r.json()}).then(rows=>{
+window.__HOME_DATA_PROMISE=fetch('home_data.json?v=20261205-c280').then(r=>{if(!r.ok)throw new Error('home_data '+r.status);return r.json()}).then(rows=>{
   const fmt=m=>m==null?"":(m<1000?(Math.round(m)+" m"):((m/1000).toFixed(1).replace(".",",")+" km"));
   D=rows.map(r=>{
     const a=[r.nombre||"",r.tipo_comida||"",r.ticket||"—",Number(r.rating)||0,Number(r.reviews)||0,fmt(r.dist_m),r.estado||""];
@@ -2162,8 +2162,8 @@ document.addEventListener("focusout",function(){setTimeout(fit,250)});
 })();
 </script>
 <style id="growcss">#growmsg{margin:8px 16px 0;padding:10px 12px;border-radius:12px;background:#FFF4D6;color:#5A4300;font-size:13.5px;font-weight:600}#growmsg[hidden]{display:none}</style>
-<script src="estado-hora.js?v=20261203-c251"></script>
-<script src="map-kimedio.js?v=20261203-c252"></script>
+<script src="estado-hora.js?v=20261205-c280"></script>
+<script src="map-kimedio.js?v=20261205-c280"></script>
 <script>
 /* C-249: Ale ↔ mapa (sessionStorage) */
 (function(){
