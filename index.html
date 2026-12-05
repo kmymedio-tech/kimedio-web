@@ -2108,6 +2108,28 @@ document.addEventListener("kym-data",paintLists);
 .msheet .mbnav button[aria-current="page"]{color:#2D2260!important}
 .msheet .mbnav svg{width:24px!important;height:24px!important}
 </style>
+<script id="c273-kb">
+(function(){
+var vv=window.visualViewport,iap=document.getElementById("iap");if(!vv||!iap)return;
+function fit(){
+ var sh=iap.querySelector(".sh");if(!sh)return;
+ var kb=window.innerHeight-vv.height-vv.offsetTop;
+ if(kb>80&&iap.classList.contains("on")){
+  iap.style.bottom=kb+"px";
+  sh.style.height=Math.min(vv.height-8,820)+"px";
+  sh.style.paddingBottom="0";
+  iap.classList.add("kb");
+  var ch=document.getElementById("iach");if(ch)setTimeout(function(){ch.scrollTop=ch.scrollHeight},60);
+ }else{
+  iap.style.bottom="";sh.style.height="";sh.style.paddingBottom="";iap.classList.remove("kb");
+ }
+}
+vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);
+document.addEventListener("focusin",function(e){if(e.target&&e.target.closest&&e.target.closest("#iap"))setTimeout(fit,250)});
+document.addEventListener("focusout",function(){setTimeout(fit,250)});
+})();
+</script>
+<style id="c273-kb-css">#iap.kb .sh{border-radius:18px 18px 0 0}#iap.kb .hd{padding:8px 16px 4px}#iap.kb .hd small{display:none}</style>
 <style id="narrow">
 @media (min-width:431px){
 .bnav{background:transparent;border-top:0;pointer-events:none}
