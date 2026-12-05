@@ -155,6 +155,25 @@
     return (Number(d[3]) || 0) * (Number(d[4]) || 0);
   }
 
+  /** Pines que se dibujan: los del encuadre, los mas valorados primero; el tope sube con el zoom (limpia el mapa como en el diseno). */
+  function pinCap() {
+    var z = map ? map.getZoom() : 16;
+    return z >= 18 ? 400 : z >= 17 ? 90 : z >= 16 ? 45 : 30;
+  }
+
+  function shownRows(pad) {
+    var rows = rowsForMap().filter(function (d) { return inViewport(d, pad); });
+    if (nearMode) return rows;
+    var cap = pinCap();
+    if (rows.length <= cap) return rows;
+    rows = rows.slice().sort(function (a, b) { return importanceOf(b) - importanceOf(a); }).slice(0, cap);
+    if (focusId && !rows.some(function (r) { return r.id === focusId; })) {
+      var f = (window.DD || []).find(function (r) { return r.id === focusId; });
+      if (f) rows.push(f);
+    }
+    return rows;
+  }
+
   function rowsForMap() {
     var rows;
     var vibes = window.__vibes;
@@ -257,7 +276,7 @@
   function computeCarRows(keep) {
     if (!map) return [];
     var c = (nearMode && nearCenter) ? { lat: nearCenter.lat, lng: nearCenter.lng } : map.getCenter();
-    var rows = rowsForMap().filter(function (d) { return nearMode ? true : inViewport(d, 0); });
+    var rows = nearMode ? rowsForMap() : shownRows(0);
     rows.sort(function (a, b) {
       return haversineKm(c.lat, c.lng, a.lat, a.lng) - haversineKm(c.lat, c.lng, b.lat, b.lng);
     });
@@ -279,16 +298,15 @@
     wrap.hidden = false;
     if (sh) sh.classList.add('has-knear');
     wrap.innerHTML = '<div class="knear__row" role="list" aria-label="Locales en el mapa">' +
-      carRows.map(function (x) {
+      carRows.map(function (x, i) {
         var st = phraseOf(x);
         var mn = minOf(x);
         var sel = x.id === peekId;
-        return '<button type="button" class="kcard' + (sel ? ' kcard--sel' : '') + '" role="listitem" data-id="' + escapeHtml(x.id) +
-          '" aria-current="' + (sel ? 'true' : 'false') + '" aria-label="' + escapeHtml((x[0] || '') + ', ' + st) + '">' +
-          '<span class="kcard__top"><b class="kcard__name">' + escapeHtml(x[0] || '') + '</b>' +
-          (mn ? '<span class="kcard__min">' + escapeHtml(mn) + '</span>' : '') + '</span>' +
-          '<span class="kcard__meta">' + escapeHtml(cocinaOf(x)) + (x.barrio ? ' · ' + escapeHtml(x.barrio) : '') + '</span>' +
-          '<span class="kcard__st">' + statusIconHtml(x.estado === 'ok' ? 'ok' : 'bad', 13) + '<span>' + escapeHtml(st) + '</span></span></button>';
+        var inner = '';
+        try { inner = window.fcard(x, i, false); } catch (_) {}
+        if (mn) inner = inner.replace(/<div class="fs">/, '<div class="fs"><span class="kmin">' + escapeHtml(mn) + '</span>');
+        return '<div class="kcard' + (sel ? ' kcard--sel' : '') + '" role="listitem" tabindex="0" data-id="' + escapeHtml(x.id) +
+          '" aria-current="' + (sel ? 'true' : 'false') + '" aria-label="' + escapeHtml((x[0] || '') + ', ' + st) + '">' + inner + '</div>';
       }).join('') + '</div>';
   }
 
@@ -405,8 +423,7 @@
     if (!map || !layer) return;
     layer.clearLayers();
     markersById.clear();
-    var all = rowsForMap();
-    var data = all.filter(function (d) { return inViewport(d, 0.08); });
+    var data = shownRows(0.08);
     var zoom = map.getZoom();
     var tappable = zoom >= ZOOM_TAP_MIN;
     data.forEach(function (d) {
@@ -777,12 +794,16 @@
     if (near && !near.dataset.wired) {
       near.dataset.wired = '1';
       near.addEventListener('click', function (e) {
+        if (e.target.closest('.heart')) return;
         var card = e.target.closest('.kcard');
         if (!card) return;
         var row = findRow(card.getAttribute('data-id'));
         if (!row) return;
         if (peekId === row.id) openFichaFromRow(row, card);
         else selectRow(row, 'card');
+      });
+      near.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { var c = e.target.closest && e.target.closest('.kcard'); if (c && e.target === c) { e.preventDefault(); c.click(); } }
       });
       near.addEventListener('scroll', function (e) {
         if (!e.target.classList || !e.target.classList.contains('knear__row')) return;
