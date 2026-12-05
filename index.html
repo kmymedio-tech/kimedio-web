@@ -1262,7 +1262,7 @@ function renderCard(){
 }
 function goLabel(){const n=pool().length;fgo.disabled=!n;fgo.textContent=n?`${n} ${n===1?"sitio":"sitios"}`:"Quita algún filtro";}
 function setOpen(v){fab.classList.toggle("open",v);fbtn.setAttribute("aria-expanded",v);if(!v){fab.classList.remove("pane");curF=null;}else renderFan();}
-fbtn.onclick=()=>fab.classList.contains("open")?setOpen(false):(window.kymLocate&&window.kymLocate());
+fbtn.onclick=()=>fab.classList.contains("open")?setOpen(false):(fab.classList.contains("loc")?window.openMap():(window.kymLocate&&window.kymLocate()));window.kymFabSync&&window.kymFabSync();
 document.querySelector(".sfilter:not(.smap)")?.addEventListener("click",()=>setOpen(true));
 fab.querySelector(".fscrim").onclick=()=>{if(fab.classList.contains("pane")){fab.classList.remove("pane");curF=null;renderFan();}else setOpen(false);};
 fgo.onclick=()=>{fab.classList.remove("pane");curF=null;renderFan();};
@@ -2163,7 +2163,9 @@ document.addEventListener("click",function(e){
 (function(){
 var h=document.getElementById("cercaT"),n=document.getElementById("cercaNote"),t,busy=false;
 function toast(x){var e=document.getElementById("kym-toast");if(!e){e=document.createElement("div");e.id="kym-toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=x;e.classList.add("on");clearTimeout(t);t=setTimeout(function(){e.classList.remove("on")},4200)}
-function ok(){if(h)h.textContent="Los que están cerca de ti";if(n)n.hidden=true;var sn=document.getElementById("smnote");if(sn)sn.hidden=true;var f=document.querySelector(".ffab");if(f)f.classList.add("loc")}
+function ok(){if(h)h.textContent="Los que están cerca de ti";if(n)n.hidden=true;var sn=document.getElementById("smnote");if(sn)sn.hidden=true;fabSync()}
+function fabSync(){var f=document.querySelector(".ffab");if(!f)return;var on=!!window.__located;f.classList.toggle("loc",on);var b=f.querySelector(".fbtn"),i=f.querySelector(".fi"),l=f.querySelector(".flab");if(!b||!i||!l)return;if(on){i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';l.textContent="Mapa";b.setAttribute("aria-label","Mapa")}else{i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';l.textContent="Ubicación";b.setAttribute("aria-label","Usar mi ubicación")}}
+window.kymFabSync=fabSync;document.addEventListener("DOMContentLoaded",fabSync);
 if(window.__located)ok();
 document.addEventListener("kym-data",function(){if(window.__located)ok()});
 window.kymLocate=function(){
@@ -2244,6 +2246,14 @@ body.map-on .ffab:not(.open) .fwrap{display:none}
 body.map-on .pscrim{z-index:2600}
 body.map-on .fc.open.full.pop{z-index:2601}
 @media(min-width:431px){.msheet .knear{left:50%;right:auto;width:430px;transform:translateX(-50%)}}
+
+/* C-273 5-dic 12:20: cabecera del mapa = 3 iconos repartidos + X, centrados en vertical; «Cerca de mi» pasa a flotante */
+.msheet .mfil{top:env(safe-area-inset-top,0px)!important;left:0!important;right:72px!important;height:72px!important;max-height:72px!important;justify-content:space-evenly!important;align-items:stretch!important;gap:0!important}
+.msheet .mfil button{position:relative!important;height:72px!important;min-height:72px!important;padding:22px 0 0!important;justify-content:flex-start!important;flex:1 1 0!important}
+.msheet .mfil button .vib-lb{position:absolute!important;left:0;right:0;top:50px;height:15px;text-align:center;font-size:12px!important}
+.msheet .mnear{left:auto!important;right:16px!important;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px) + 214px)!important;width:62px!important;height:62px!important;min-height:0!important;border-radius:50%!important;background:#EEF0F7!important;box-shadow:0 4px 14px rgba(45,34,96,.22)!important;justify-content:center!important;gap:3px!important;padding:0!important;z-index:30!important}
+.msheet .mnear .vib-lb{visibility:visible!important;height:auto!important;font:700 10.5px/12px Nunito,system-ui!important}
+.msheet .mnear.on{display:none!important}
 </style>
 
 <style id="c273-type">
@@ -2273,7 +2283,6 @@ h2,.top h2,.mband h2{font-size:26.5px!important;line-height:32px!important;margi
 .smt{font-size:24.5px!important;line-height:30px!important}
 .sms{font-size:15px!important}
 .smmsg{font-size:15px}
-.ffab.loc:not(.open) .fbtn{display:none}
 .ffab.busy .fbtn{opacity:.6;pointer-events:none}
 #kym-toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:90;max-width:calc(100% - 40px);padding:10px 14px;border-radius:14px;background:#2D2260;color:#fff;font:700 14px/19px Nunito,system-ui;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #kym-toast.on{opacity:1;transform:translate(-50%,0)}
