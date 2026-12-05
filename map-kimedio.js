@@ -248,7 +248,7 @@
   function minOf(x) {
     var m = Number(x.m);
     if (!Number.isFinite(m)) return '';
-    return Math.max(1, Math.round(m / 80)) + ' min';
+    return Math.max(1, Math.round(m / 80)) + (nearMode ? ' min andando' : ' min');
   }
 
   function phraseOf(x) { return x.estado === 'ok' ? 'Suele haber sitio' : 'No suele haber sitio'; }
@@ -256,8 +256,8 @@
   /** Tarjetas = locales visibles en el mapa, los mas cercanos al centro primero. */
   function computeCarRows(keep) {
     if (!map) return [];
-    var c = map.getCenter();
-    var rows = rowsForMap().filter(function (d) { return inViewport(d, 0); });
+    var c = (nearMode && nearCenter) ? { lat: nearCenter.lat, lng: nearCenter.lng } : map.getCenter();
+    var rows = rowsForMap().filter(function (d) { return nearMode ? true : inViewport(d, 0); });
     rows.sort(function (a, b) {
       return haversineKm(c.lat, c.lng, a.lat, a.lng) - haversineKm(c.lat, c.lng, b.lat, b.lng);
     });
@@ -554,7 +554,7 @@
 
   var nearMode = false;
   var nearCenter = null;
-  var NEAR_N = 40;
+  var NEAR_N = 10;
 
   function setUserDot(lat, lng) {
     if (userMarker) map.removeLayer(userMarker);
@@ -594,14 +594,71 @@
     }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 });
   }
 
-  function searchHere() {
-    if (!map) return;
-    rebuild();
-    var btn = document.getElementById('kmap-here');
-    if (btn) {
-      btn.classList.add('on');
-      setTimeout(function () { btn.classList.remove('on'); }, 600);
+  var prevView = null;
+
+  function toast(msg) {
+    var sh = document.getElementById('msheet');
+    if (!sh) return;
+    var t = document.getElementById('kmap-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'kmap-toast';
+      t.setAttribute('role', 'status');
+      sh.appendChild(t);
     }
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t._t);
+    t._t = setTimeout(function () { t.classList.remove('on'); }, 4200);
+  }
+
+  function setNear(on) {
+    try {
+      if (window.__kf && window.__kf.sel) {
+        window.__kf.sel.near = !!on;
+        if (typeof window.__kf.setOpen === 'function') window.__kf.setOpen(false);
+        if (typeof window.__kf.changed === 'function') window.__kf.changed();
+      }
+    } catch (_) {}
+  }
+
+  /** «Cerca de mi» desde el abanico de Filtros (diseno 5-dic, §4). */
+  function nearToggle() {
+    if (nearMode) {
+      nearMode = false;
+      nearCenter = null;
+      if (userMarker && map) { map.removeLayer(userMarker); userMarker = null; }
+      peekId = null; focusId = null;
+      if (map && prevView) { progMap(900); map.setView([prevView.lat, prevView.lng], prevView.z, { animate: true }); }
+      setNear(false);
+      refreshCarousel();
+      rebuild();
+      return;
+    }
+    function fail() {
+      setNear(false);
+      toast('No podemos ver dónde estás. Busca un barrio o una calle.');
+      var sb = document.getElementById('mbnav-search');
+      if (sb) setTimeout(function () { sb.click(); }, 900);
+    }
+    if (!navigator.geolocation) { fail(); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      ensureMap().then(function () {
+        try { var c = map.getCenter(); prevView = { lat: c.lat, lng: c.lng, z: map.getZoom() }; } catch (_) {}
+        if (window.kymSetPos) window.kymSetPos(lat, lng);
+        nearMode = true;
+        nearCenter = { lat: lat, lng: lng };
+        peekId = null; focusId = null;
+        progMap(900);
+        map.setView([lat, lng], 15, { animate: true });
+        setUserDot(lat, lng);
+        setNear(true);
+        carRows = computeCarRows(null);
+        renderCarousel();
+        rebuild();
+      });
+    }, fail, { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 });
   }
 
   function open(opts) {
@@ -824,6 +881,7 @@
     showPeek: showPeek,
     setGrayIntensity: setGrayIntensity,
     locateMe: locateMe,
+    nearToggle: nearToggle,
     statusIconHtml: statusIconHtml,
     getTileLoadCount: function () { return tileLoadCount; },
     getZoom: function () { return map ? map.getZoom() : null; },

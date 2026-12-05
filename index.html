@@ -1271,7 +1271,7 @@ window.__clearF=()=>{sel.comida.clear();sel.tick.clear();sel.barrio.clear();sel.
 fan.onclick=e=>{const b=e.target.closest(".fri");if(!b)return;
   if(!b.dataset.clear)showTip(b.dataset.k);
   if(b.dataset.clear){sel.comida.clear();sel.tick.clear();sel.barrio.clear();sel.ocasion.clear();sel.val=0;sel.valSort=false;sel.near=sel.free=sel.pet=sel.glu=false;changed();setOpen(false);return;}
-  if(b.dataset.t){if(b.dataset.k==="val"){sel.valSort=!sel.valSort;changed();return;}sel[b.dataset.k]=!sel[b.dataset.k];changed();return;}
+  if(b.dataset.k==="near"&&document.body.classList.contains("map-on")&&window.KymMap&&window.KymMap.nearToggle){window.KymMap.nearToggle();return;}if(b.dataset.t){if(b.dataset.k==="val"){sel.valSort=!sel.valSort;changed();return;}sel[b.dataset.k]=!sel[b.dataset.k];changed();return;}
   curF=FD.find(f=>f.k===b.dataset.k);renderCard();fab.classList.add("pane");};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&fab.classList.contains("open"))setOpen(false);});
 /* ---------- tira horizontal con parallax ---------- */
@@ -2075,7 +2075,7 @@ document.addEventListener("kym-data",paintLists);
   <div class="sh" role="dialog" aria-label="Guía Ale de kimedio">
     <div class="hd">
       <div class="av" aria-hidden="true">A</div>
-      <div><b>Ale</b><small>Beta · puede cometer errores</small></div>
+      <div><b>Ale <span class="iabeta">beta</span></b><small>Puede cometer errores</small></div>
       <button type="button" class="rst" id="iarst">Empezar de nuevo</button>
       <button type="button" class="iax" id="iax" aria-label="Cerrar">×</button>
     </div>
@@ -2192,6 +2192,9 @@ body.map-on .ffab{z-index:2650}
 body.map-on .ffab:not(.open) .fwrap{display:none}
 .msheet::before{content:"";position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(rgba(238,240,243,.88),rgba(238,240,243,0));z-index:24;pointer-events:none}
 .msheet .mclose{z-index:27}
+.iabeta{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:999px;background:#F79731;color:#2D2260;font:800 11px/14px Nunito,system-ui;letter-spacing:.04em;text-transform:uppercase}
+#kmap-toast{position:absolute;left:50%;top:128px;transform:translate(-50%,-8px);z-index:40;max-width:calc(100% - 40px);padding:10px 14px;border-radius:14px;background:#2D2260;color:#fff;font:700 13px/18px Nunito,system-ui;text-align:center;box-shadow:0 8px 20px rgba(45,34,96,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#kmap-toast.on{opacity:1;transform:translate(-50%,0)}
 .msheet .kmap-tools{top:74px!important;left:0;right:0;justify-content:center}
 .msheet .kmap-count{font-size:12.5px;color:#2D2260;background:rgba(255,255,255,.9);padding:5px 11px}
 .map-pin-icon{background:transparent!important;border:0!important}
