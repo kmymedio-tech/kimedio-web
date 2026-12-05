@@ -32,8 +32,12 @@
   function letraAt(pt, dia, hora) {
     if (!pt || typeof pt !== 'object') return null;
     if (hora >= 0 && hora <= 5) {
-      // Sin cola de noche en home (18 celdas 6–23): no inventar.
-      return null;
+      // C-280: madrugada = celdas 18..23 de la fila del DIA ANTERIOR (la noche sigue a las 23 de ese dia).
+      var ayer = DAYS[(DAYS.indexOf(dia) + 6) % 7];
+      var fn = pt[ayer];
+      if (typeof fn !== 'string' || fn.length < 24) return null;
+      var cn = fn.charAt(18 + hora);
+      return !cn || cn === '.' ? null : cn;
     }
     var fila = pt[dia];
     if (typeof fila !== 'string' || fila.length < 18) return null;
@@ -66,6 +70,16 @@
       r[6] = st;
       r.estado = st;
       r.letra = letraAt(r.pt, when.dia, when.hora);
+      // C-280: abierto por horario y sin histograma -> 'sin' (Sin informacion aun); de madrugada solo si la fila trae las 6 celdas de noche.
+      var tieneNoche = false;
+      if (when.hora <= 5 && r.pt) {
+        var f0 = r.pt[DAYS[(DAYS.indexOf(when.dia) + 6) % 7]];
+        tieneNoche = typeof f0 === 'string' && f0.length >= 24;
+      }
+      if (st === '' && r.letra === null && (when.hora >= 6 || tieneNoche)) {
+        r[6] = 'sin';
+        r.estado = 'sin';
+      }
     });
     return rows;
   }
@@ -74,7 +88,7 @@
   function visibleMapa(row, when) {
     when = when || madridNow();
     var st = row.estado != null && row.estado !== '' ? row.estado : estadoDe(row, when);
-    if (st !== 'ok' && st !== 'bad') return false;
+    if (st !== 'ok' && st !== 'bad' && st !== 'sin') return false;
     return Number.isFinite(Number(row.lat)) && Number.isFinite(Number(row.lng));
   }
 

@@ -125,14 +125,14 @@
   }
 
   function colorOf(row) {
-    if (row.estado === 'closed') return PIN_COLORS.closed;
+    if (row.estado === 'closed' || row.estado === 'sin') return PIN_COLORS.closed;
     return row.estado === 'ok' ? PIN_COLORS.ok : PIN_COLORS.bad;
   }
 
   /** C-273 mapa final: circulo verde / cuadrado rojo LISOS (sin glifos), borde blanco; seleccionado x1,4 con aro azul y nombre al lado. */
   function createStatusPinIcon(row, size, focused) {
-    var e = row.estado === 'ok' ? 'ok' : 'bad';
-    var label = e === 'ok' ? 'suele haber sitio' : 'no suele haber sitio';
+    var e = row.estado === 'ok' ? 'ok' : row.estado === 'sin' ? 'sin' : 'bad';
+    var label = e === 'ok' ? 'suele haber sitio' : e === 'sin' ? 'sin información aún' : 'no suele haber sitio';
     var side = 'r';
     try {
       var pt = map.latLngToContainerPoint([row.lat, row.lng]);

@@ -1012,14 +1012,15 @@ body.map-on .bnav{z-index:70}
 (function(){
   function html(estado,size){
     size=size||18;
-    var e=estado==="ok"||estado==="bad"||estado==="closed"?estado:"ok";
-    var label=e==="ok"?"Suele haber sitio":e==="bad"?"No suele haber sitio":"Cerrado";
+    var e=estado==="ok"||estado==="bad"||estado==="closed"||estado==="sin"?estado:"ok";
+    var label=e==="ok"?"Suele haber sitio":e==="bad"?"No suele haber sitio":e==="sin"?"Sin información aún":"Cerrado";
+    if(e==="sin")return '<span class="kico kico--sin" style="width:'+size+'px;height:'+size+'px;display:inline-flex;align-items:center;justify-content:center" aria-label="'+label+'" role="img"><span style="width:'+Math.round(size*0.62)+'px;height:'+Math.round(size*0.62)+'px;border:2px solid #9AA0B0;border-radius:50%;display:block;box-sizing:border-box" aria-hidden="true"></span></span>';
     if(e==="ok")return '<span class="kico kico--ok" style="width:'+size+'px;height:'+size+'px" aria-label="'+label+'" role="img"><svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#157A3C"/></svg></span>';
     if(e==="bad")return '<span class="kico kico--bad" style="width:'+size+'px;height:'+size+'px" aria-label="'+label+'" role="img"><svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#C62828"/></svg></span>';
     var s=Math.max(6,Math.round(size*0.45));
     return '<span class="kico kico--cl" style="width:'+size+'px;height:'+size+'px;display:inline-flex;align-items:center;justify-content:center" aria-label="'+label+'" role="img"><span class="kico__dot" style="width:'+s+'px;height:'+s+'px;background:#9AA0B0;border-radius:50%;display:block" aria-hidden="true"></span></span>';
   }
-  function phrase(estado){return estado==="ok"?"Suele haber sitio":estado==="bad"?"No suele haber sitio":estado==="closed"?"Cerrado":"Suele haber sitio";}
+  function phrase(estado){return estado==="ok"?"Suele haber sitio":estado==="bad"?"No suele haber sitio":estado==="closed"?"Cerrado":estado==="sin"?"Sin información aún":"Suele haber sitio";}
   window.KymStatusIcon={html:html,phrase:phrase};
 })();
 </script>
@@ -1035,23 +1036,23 @@ window.__HOME_DATA_PROMISE=fetch('home_data.json').then(r=>{if(!r.ok)throw new E
     a.pt=r.pt||null;
     return a;
   });
-  if(window.KymEstado&&window.KymEstado.applyAll)window.KymEstado.applyAll(D);D.forEach(function(r){if(r[6]!=="ok"&&r[6]!=="bad"&&r[6]!=="closed"){r[6]="ok";r.estado="ok";}});
+  if(window.KymEstado&&window.KymEstado.applyAll)window.KymEstado.applyAll(D);D.forEach(function(r){if(r[6]!=="ok"&&r[6]!=="bad"&&r[6]!=="closed"&&r[6]!=="sin"){r[6]="closed";r.estado="closed";}});
   window.DD=D;
   document.dispatchEvent(new Event('kym-data'));
   return D;
 }).catch(e=>{console.error(e);const s=document.getElementById('status');if(s)s.textContent='No cargó home_data.json';});
 
-const SC={ok:["var(--ok)","Suele haber sitio"],bad:["var(--bad)","No suele haber sitio"],closed:["#9AA0B0","Cerrado"],"":["var(--ok)","Suele haber sitio"],warn:["var(--warn)","Casi lleno"]};
+const SC={ok:["var(--ok)","Suele haber sitio"],bad:["var(--bad)","No suele haber sitio"],closed:["#9AA0B0","Cerrado"],sin:["#9AA0B0","Sin información aún"],"":["var(--ok)","Suele haber sitio"],warn:["var(--warn)","Casi lleno"]};
 const fnum=n=>String(n).replace(".",",");
 const plate='<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/><path d="M2.5 4v6M4.5 4v6M2.5 7h2M3.5 10v10M21 4c-1.7 1.5-2.5 3.5-2.5 6h2.5v10"/></svg>';
 const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 5.8-8 11-8 11z"/></svg>';
 const cal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
-const chipH=s=>{const x=SC[s]||SC[""];const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(s==="ok"||s==="bad"||s==="closed"?s:"closed",14):`<i class="dot" style="background:${x[0]}"></i>`;return `<span class="chip">${ico}<span class="chip__lb">${x[1]}</span></span>`;};
+const chipH=s=>{const x=SC[s]||SC[""];const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(s==="ok"||s==="bad"||s==="closed"||s==="sin"?s:"closed",14):`<i class="dot" style="background:${x[0]}"></i>`;return `<span class="chip">${ico}<span class="chip__lb">${x[1]}</span></span>`;};
 const P_={Tapas:[0,1],Italiana:[2,3],Japonesa:[4,5]};const PH=(c,i)=>(P_[c]||[6,7])[i%2];
 const fmMeta=d=>{const rate=`<b><i class="stx">★</i> ${fnum(d[3])}</b> (${d[4]})`;const price=(d[2]&&d[2]!=="—")?d[2]:(d.pr||"");let tipo=((d.tipos&&d.tipos[0])||d[1]||"").trim();if(tipo==="Comer"||tipo==="Restaurante")tipo=((d.tipos&&d.tipos[1])||"");const head=rate+(price?" · ":"");const room=34-(String(d[3]).length+String(d[4]).length+String(price).length);if(tipo&&tipo.length>Math.max(4,room))tipo=tipo.slice(0,Math.max(3,room-1))+"…";return rate+(tipo?(" · "+tipo):"")+(price?(" · "+price):"");};const fcard=(d,i,withDist)=>{if(!d)d=["","","—",0,0,"",""];
   let ocLine="";
   try{const S=window.__kf&&window.__kf.sel;if(S&&S.ocasion&&S.ocasion.size){const m=(d.ocasiones||[]).filter(o=>S.ocasion.has(o.n)&&(o.filtro!==false));if(m.length){const o=m[0],tips=(o.pistas||[]).slice(0,2);ocLine=`<div class="foc">Para ${[String(o.n||"").toLowerCase(),...tips].filter(Boolean).join(" · ")}</div>`;}}}catch(_){}
-  const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(d[6]==="ok"||d[6]==="bad"||d[6]==="closed"?d[6]:"closed",14):"";  const distTxt=(d[5]||"").trim();  const fsInner=withDist?(ico+(distTxt?`<span class="dist">${distTxt}</span>`:"")):chipH(d[6]);  return `<article class="fc${d[6]==="closed"?" closed":""}"><div class="ph i${PH(d[1],i)}"${d.fotos&&d.fotos[0]?` style="background-image:url('${d.fotos[0]}')"`:""}><button class="heart" type="button" aria-label="Guardar">${heart}</button></div><div class="fb"><div class="fn">${d[0]}</div><div class="fm">${fmMeta(d)}</div>${ocLine}<div class="fs${withDist?" fsd":""}">${fsInner}</div></div></article>`;};
+  const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(d[6]==="ok"||d[6]==="bad"||d[6]==="closed"||d[6]==="sin"?d[6]:"closed",14):"";  const distTxt=(d[5]||"").trim();  const fsInner=withDist?(ico+(distTxt?`<span class="dist">${distTxt}</span>`:"")):chipH(d[6]);  return `<article class="fc${d[6]==="closed"?" closed":""}"><div class="ph i${PH(d[1],i)}"${d.fotos&&d.fotos[0]?` style="background-image:url('${d.fotos[0]}')"`:""}><button class="heart" type="button" aria-label="Guardar">${heart}</button></div><div class="fb"><div class="fn">${d[0]}</div><div class="fm">${fmMeta(d)}</div>${ocLine}<div class="fs${withDist?" fsd":""}">${fsInner}</div></div></article>`;};
 window.DD=D;window.fnum=fnum;window.chipH=chipH;window.cal=cal;window.fcard=fcard;
 </script>
 <script>
@@ -1364,7 +1365,7 @@ const PIN=I.go;
 const mixc=t=>{t=Math.max(0,Math.min(1,t));const g=[34,181,103],r=[214,69,69];return "rgb("+g.map((v,i)=>Math.round(v+(r[i]-v)*t)).join(",")+")";};
 const GLOBE=S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>');
 const SHARE=S('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/>');
-const stHTML=d=>{const st=d[6]==="closed"?["cl","Cerrado ahora"]:d[6]==="bad"?["no","No suele haber sitio"]:["ok","Suele haber sitio"];const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(d[6]==="ok"||d[6]==="bad"||d[6]==="closed"?d[6]:"closed",26):PIN;return `<div class="st top ${st[0]}"><span class="sti" aria-hidden="true">${ico}</span><div><b>${st[1]}</b></div></div>`;};
+const stHTML=d=>{const st=d[6]==="closed"?["cl","Cerrado ahora"]:d[6]==="sin"?["cl","Sin información aún"]:d[6]==="bad"?["no","No suele haber sitio"]:["ok","Suele haber sitio"];const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(d[6]==="ok"||d[6]==="bad"||d[6]==="closed"||d[6]==="sin"?d[6]:"closed",26):PIN;return `<div class="st top ${st[0]}"><span class="sti" aria-hidden="true">${ico}</span><div><b>${st[1]}</b></div></div>`;};
 const simil=d=>{const L=D.map((x,i)=>[x,i]).filter(([x])=>x[0]!==d[0]&&x[6]!=="closed");L.sort((p,q)=>(q[0][1]===d[1])-(p[0][1]===d[1])||p[1]-q[1]);
   return `<div class="sim"><h3 class="sph">Sitios parecidos cerca</h3><div class="simrow" role="list">${L.slice(0,5).map(([x,i])=>window.fcard(x,i,true)).join("")}</div></div>`;};
 const walkH=d=>{
@@ -1416,7 +1417,7 @@ function open(c){
   window.__kymFichaActual=dd;
   {const fmE=p.querySelector(".fm");const pr=(dd[2]&&dd[2]!=="—")?dd[2]:(dd.pr||"");let tp=((dd.tipos&&dd.tipos[0])||dd[1]||"").trim();if(tp==="Comer"||tp==="Restaurante")tp=((dd.tipos&&dd.tipos[1])||"");
   fmE.innerHTML=`<b><i class="stx">★</i> ${fnum(dd[3])}</b> · ${dd[4]} reseñas de Google${tp?(" · "+tp):""}${pr?(" · "+pr):""}`;
-  fmE.insertAdjacentHTML("afterend",`<div class="fadr">${String(dd.address||"Madrid").replace(/, España$/,"").replace(/</g,"&lt;")}${dd.barrio?(" · "+dd.barrio):""}</div><div class="ab">${dd[6]==="closed"?"Cerrado ahora":"<b>Cómo suele estar</b> ahora"}</div>${stHTML(dd)}${walkH(dd)}`);}
+  fmE.insertAdjacentHTML("afterend",`<div class="fadr">${String(dd.address||"Madrid").replace(/, España$/,"").replace(/</g,"&lt;")}${dd.barrio?(" · "+dd.barrio):""}</div><div class="ab">${dd[6]==="closed"?"Cerrado ahora":dd[6]==="sin"?"Sin información aún":"<b>Cómo suele estar</b> ahora"}</div>${stHTML(dd)}${walkH(dd)}`);}
   p.insertAdjacentHTML("beforeend",body(dd));
   /* C-272: fotos arriba (diseno G); sin mover galeria */
   const x=document.createElement("button");x.type="button";x.className="cl";x.setAttribute("aria-label","Cerrar ficha");x.innerHTML=I.x;
@@ -2259,6 +2260,7 @@ body.map-on .ffab:not(.open) .fwrap{display:none}
 .kpin__dot{display:block;box-sizing:border-box;border:2.5px solid #fff;box-shadow:0 1px 3px rgba(45,34,96,.4);flex:none}
 .kpin__dot--ok{background:#157A3C;border-radius:50%}
 .kpin__dot--bad{background:#C62828;border-radius:5px}
+.kpin__dot--sin{background:#fff;border-radius:50%;box-shadow:inset 0 0 0 2px #9AA0B0}
 .kpin--sel .kpin__dot{transform:scale(1.4);box-shadow:0 0 0 3px #2D2260,0 1px 3px rgba(45,34,96,.4)}
 .kpin__lb{position:absolute;top:50%;transform:translateY(-50%);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;border-radius:999px;padding:4px 10px;font:800 13px Nunito,system-ui;color:#2D2260;box-shadow:0 2px 8px rgba(45,34,96,.22);pointer-events:none}
 .kpin__lb--r{left:44px}.kpin__lb--l{right:44px}
