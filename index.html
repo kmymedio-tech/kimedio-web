@@ -1035,7 +1035,8 @@ window.__HOME_DATA_PROMISE=fetch('home_data.json').then(r=>{if(!r.ok)throw new E
     a.pt=r.pt||null;
     return a;
   });
-  if(window.KymEstado&&window.KymEstado.applyAll)window.KymEstado.applyAll(D);D.forEach(function(r){if(r[6]!=="ok"&&r[6]!=="bad"&&r[6]!=="closed"){r[6]="ok";r.estado="ok";}});
+  if(window.KymEstado&&window.KymEstado.applyAll)window.KymEstado.applyAll(D);D.forEach(function(r){if(r[6]!=="ok"&&r[6]!=="bad"&&r[6]!=="closed"){r[6]="ok";r.estado="ok";}});/* C-273: antes de las 13 h los restaurantes salen en gris «Aún es pronto» (rojo = lleno, no aplica); la ficha sigue abriéndose */
+(function(){var h=(window.KymEstado&&window.KymEstado.madridNow)?window.KymEstado.madridNow().hora:new Date().getHours();if(h>=13||h<6)return;D.forEach(function(r){if(r.kind==="Comer"&&r[6]!=="closed"&&(r.tipos||[]).indexOf("Brunch y desayunos")<0){r[6]="closed";r.estado="closed";r.pronto=true;}});})();
   window.DD=D;
   document.dispatchEvent(new Event('kym-data'));
   return D;
@@ -1364,7 +1365,7 @@ const PIN=I.go;
 const mixc=t=>{t=Math.max(0,Math.min(1,t));const g=[34,181,103],r=[214,69,69];return "rgb("+g.map((v,i)=>Math.round(v+(r[i]-v)*t)).join(",")+")";};
 const GLOBE=S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>');
 const SHARE=S('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/>');
-const stHTML=d=>{const st=d[6]==="closed"?["cl","Cerrado ahora"]:d[6]==="bad"?["no","No suele haber sitio"]:["ok","Suele haber sitio"];const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(d[6]==="ok"||d[6]==="bad"||d[6]==="closed"?d[6]:"closed",26):PIN;return `<div class="st top ${st[0]}"><span class="sti" aria-hidden="true">${ico}</span><div><b>${st[1]}</b></div></div>`;};
+const stHTML=d=>{const st=d[6]==="closed"?["cl",d.pronto?"Aún es pronto":"Cerrado ahora"]:d[6]==="bad"?["no","No suele haber sitio"]:["ok","Suele haber sitio"];const ico=(window.KymStatusIcon&&window.KymStatusIcon.html)?window.KymStatusIcon.html(d[6]==="ok"||d[6]==="bad"||d[6]==="closed"?d[6]:"closed",26):PIN;return `<div class="st top ${st[0]}"><span class="sti" aria-hidden="true">${ico}</span><div><b>${st[1]}</b></div></div>`;};
 const simil=d=>{const L=D.map((x,i)=>[x,i]).filter(([x])=>x[0]!==d[0]&&x[6]!=="closed");L.sort((p,q)=>(q[0][1]===d[1])-(p[0][1]===d[1])||p[1]-q[1]);
   return `<div class="sim"><h3 class="sph">Sitios parecidos cerca</h3><div class="simrow" role="list">${L.slice(0,5).map(([x,i])=>window.fcard(x,i,true)).join("")}</div></div>`;};
 const walkH=d=>{
@@ -1416,7 +1417,7 @@ function open(c){
   window.__kymFichaActual=dd;
   {const fmE=p.querySelector(".fm");const pr=(dd[2]&&dd[2]!=="—")?dd[2]:(dd.pr||"");let tp=((dd.tipos&&dd.tipos[0])||dd[1]||"").trim();if(tp==="Comer"||tp==="Restaurante")tp=((dd.tipos&&dd.tipos[1])||"");
   fmE.innerHTML=`<b><i class="stx">★</i> ${fnum(dd[3])}</b> · ${dd[4]} reseñas de Google${tp?(" · "+tp):""}${pr?(" · "+pr):""}`;
-  fmE.insertAdjacentHTML("afterend",`<div class="fadr">${String(dd.address||"Madrid").replace(/, España$/,"").replace(/</g,"&lt;")}${dd.barrio?(" · "+dd.barrio):""}</div><div class="ab">${dd[6]==="closed"?"Cerrado ahora":"<b>Cómo suele estar</b> ahora"}</div>${stHTML(dd)}${walkH(dd)}`);}
+  fmE.insertAdjacentHTML("afterend",`<div class="fadr">${String(dd.address||"Madrid").replace(/, España$/,"").replace(/</g,"&lt;")}${dd.barrio?(" · "+dd.barrio):""}</div><div class="ab">${dd[6]==="closed"?(dd.pronto?"Aún es pronto":"Cerrado ahora"):"<b>Cómo suele estar</b> ahora"}</div>${stHTML(dd)}${walkH(dd)}`);}
   p.insertAdjacentHTML("beforeend",body(dd));
   /* C-272: fotos arriba (diseno G); sin mover galeria */
   const x=document.createElement("button");x.type="button";x.className="cl";x.setAttribute("aria-label","Cerrar ficha");x.innerHTML=I.x;
